@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>AZLoader Demo · VectorSpace Brand Loading System</title>
+  <link rel="stylesheet" href="az-loader.css">
+  <style>
+    :root {
+      --demo-bg: #080B14;
+      --demo-card: #0f1626;
+      --demo-card-alt: #131d33;
+      --demo-line: rgba(148, 180, 232, 0.16);
+      --demo-text: #e2eaf7;
+      --demo-muted: #93a7c7;
+      --demo-accent: #7cc0ff;
+      --demo-btn-bg: #1a2742;
+      --demo-btn-hover: #24365c;
+    }
+    :root[data-theme="light"] {
+      --demo-bg: #eff4fb;
+      --demo-card: #ffffff;
+      --demo-card-alt: #f3f6fc;
+      --demo-line: #d5e0ef;
+      --demo-text: #121f3c;
+      --demo-muted: #4b5d76;
+      --demo-accent: #204ac6;
+      --demo-btn-bg: #e8f0fd;
+      --demo-btn-hover: #d8e7fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--demo-bg);
+      color: var(--demo-text);
+      line-height: 1.55;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .demo-wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .demo-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--demo-line);
+    }
+    .demo-kicker {
+      margin: 0 0 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--demo-accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      letter-spacing: -0.03em;
+    }
+    .demo-sub {
+      margin: 6px 0 0;
+      color: var(--demo-muted);
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+    .demo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--demo-line);
+      background: var(--demo-btn-bg);
+      color: var(--demo-text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font: 600 0.85rem/1.2 inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:hover {
+      background: var(--demo-btn-hover);
+      border-color: var(--demo-accent);
+    }
+    .btn-primary {
+      background: #204ac6;
+      border-color: #204ac6;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1a3ea8;
+      border-color: #5cb8ff;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: var(--demo-card);
+      border: 1px solid var(--demo-line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-wide {
+      grid-column: 1 / -1;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+    }
+    .panel p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--demo-muted);
+    }
+    .stage-box {
+      position: relative;
+      min-height: 210px;
+      border-radius: 14px;
+      border: 1px solid var(--demo-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage-box--dark {
+      background: radial-gradient(ellipse 28rem 16rem at 75% 15%, rgba(28, 56, 102, 0.38), transparent 70%), #080B14;
+    }
+    .stage-box--light {
+      background: radial-gradient(ellipse 28rem 16rem at 80% 10%, #dae9ff, transparent 70%), #eff4fb;
+    }
+    .stage-box--model {
+      background: linear-gradient(155deg, #10203d, #091326);
+      min-height: 240px;
+      color: #dbe9ff;
+      padding: 20px;
+      text-align: center;
+    }
+    .stage-box--data {
+      background: var(--demo-card-alt);
+      min-height: 170px;
+      padding: 16px;
+      align-items: stretch;
+      justify-content: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fake-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--demo-card);
+      border: 1px solid var(--demo-line);
+      font-size: 0.85rem;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: 12px;
+    }
+    .ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--demo-muted);
+    }
+    .ctrl strong {
+      color: var(--demo-text);
+      font-weight: 600;
+    }
+    .ctrl input[type="range"],
+    .ctrl input[type="text"],
+    .ctrl select {
+      width: 100%;
+    }
+    .ctrl input[type="text"],
+    .ctrl select {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--demo-line);
+      background: var(--demo-card-alt);
+      color: var(--demo-text);
+      font: inherit;
+    }
+    .ctrl-inline {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      padding-top: 20px;
+    }
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid var(--demo-line);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.active {
+      border-color: var(--demo-accent);
+      box-shadow: 0 0 0 2px rgba(124, 192, 255, 0.35);
+    }
+  </style>
+</head>
+<body data-az-no-boot>
+  <main class="demo-wrap">
+    <header class="demo-header">
+      <div>
+        <p class="demo-kicker">VectorSpace · Brand Motion System</p>
+        <h1>AZLoader — Standalone Demo</h1>
+        <p class="demo-sub">Hiệu ứng Loading độc quyền dùng ký tự <strong>AZ</strong>: lớp nền mờ 600 cố định, nguồn sáng xoay 360° theo chiều kim đồng hồ quét trực tiếp trên nét chữ lớp 800, hỗ trợ Dark/Light &amp; <code>prefers-reduced-motion</code>.</p>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="btn" id="toggle-theme">Đổi giao diện Sáng / Tối</button>
+        <button type="button" class="btn btn-primary" id="test-fullscreen">Thử Fullscreen Initial (2.2s)</button>
+        <a class="btn" href="index.html">Mở VectorSpace →</a>
+      </div>
+    </header>
+
+    <section class="demo-grid">
+      <!-- Interactive Sandbox -->
+      <article class="panel panel-wide">
+        <div>
+          <h2>1. Phòng tinh chỉnh tương tác (Live Playground)</h2>
+          <p>Điều chỉnh thông số <code>size</code>, <code>duration</code>, <code>opacity</code>, <code>color</code>, <code>text</code> và kiểm tra trạng thái <code>prefers-reduced-motion</code>.</p>
+        </div>
+        <div class="stage-box stage-box--dark" id="playground-stage"></div>
+        <div class="controls-grid">
+          <label class="ctrl">
+            <span>Kích thước (<code>size</code>): <strong id="val-size">58px</strong></span>
+            <input type="range" id="ctrl-size" min="24" max="80" step="2" value="58">
+          </label>
+          <label class="ctrl">
+            <span>Chu kỳ quét (<code>duration</code>): <strong id="val-duration">2.1s</strong></span>
+            <input type="range" id="ctrl-duration" min="1.2" max="3.6" step="0.1" value="2.1">
+          </label>
+          <label class="ctrl">
+            <span>Độ mờ nền (<code>opacity</code>): <strong id="val-opacity">0.20</strong></span>
+            <input type="range" id="ctrl-opacity" min="0.10" max="0.35" step="0.02" value="0.20">
+          </label>
+          <label class="ctrl">
+            <span>Ký tự (<code>text</code>)</span>
+            <input type="text" id="ctrl-text" value="AZ" maxlength="6">
+          </label>
+          <div class="ctrl">
+            <span>Màu quét sáng (<code>color</code>)</span>
+            <div class="swatch-row" id="color-swatches">
+              <button type="button" class="swatch active" data-color="" title="Mặc định VectorSpace (Trắng → Xanh)" style="background:linear-gradient(135deg,#fff 40%,#5cb8ff)"></button>
+              <button type="button" class="swatch" data-color="#ffffff" title="Trắng tinh khiết" style="background:#ffffff"></button>
+              <button type="button" class="swatch" data-color="#7cc0ff" title="VectorSpace Sky" style="background:#7cc0ff"></button>
+              <button type="button" class="swatch" data-color="#45e0ba" title="VectorSpace Mint" style="background:#45e0ba"></button>
+            </div>
+          </div>
+          <label class="ctrl ctrl-inline">
+            <input type="checkbox" id="ctrl-reduced">
+            <span>Mô phỏng <code>prefers-reduced-motion</code></span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Dark #080B14 vs Light Surface -->
+      <article class="panel">
+        <div>
+          <h2>2. Nền tối Minimalist Premium (#080B14)</h2>
+          <p>Lớp nền trắng 20% (weight 600), vùng sáng quét 360° trắng/xanh VectorSpace (weight 800).</p>
+        </div>
+        <div class="stage-box stage-box--dark" id="dark-stage"></div>
+      </article>
+
+      <article class="panel">
+        <div>
+          <h2>3. Nền sáng VectorSpace Light</h2>
+          <p>Tự động thích ứng khi người dùng chọn chế độ Sáng, không gây chói hay mất tương phản.</p>
+        </div>
+        <div class="stage-box stage-box--light" id="light-stage"></div>
+      </article>
+
+      <!-- State D: 3D Model Loading -->
+      <article class="panel">
+        <div>
+          <h2>4. Trạng thái D — Tải mô hình 2D / 3D</h2>
+          <p>Đặt chính giữa khung Canvas mà không làm thay đổi kích thước container, biến mất mượt khi sẵn sàng.</p>
+        </div>
+        <div class="stage-box stage-box--model" id="model-stage">
+          <div>
+            <strong>Mô hình không gian Oxyz đã sẵn sàng</strong>
+            <p style="color:#9ebae0;margin-top:6px">u = (2, 2.5, 2) · ‖u‖ = 3.77</p>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn" id="sim-model">Mô phỏng tải mô hình 3D (1.6s)</button>
+        </div>
+      </article>
+
+      <!-- State C: Data Loading -->
+      <article class="panel">
+        <div>
+          <h2>5. Trạng thái C — Tải dữ liệu cục bộ</h2>
+          <p>Phiên bản kích thước nhỏ phủ nhẹ vùng dữ liệu đang tải, không xóa nội dung khác trên trang.</p>
+        </div>
+        <div class="stage-box stage-box--data" id="data-stage">
+          <div class="fake-row"><span>Chương 01 · Vectơ &amp; Ma trận</span><strong>100% · 9.0/10</strong></div>
+          <div class="fake-row"><span>Chương 02 · Hệ phương trình tuyến tính</span><strong>100% · 8.5/10</strong></div>
+          <div class="fake-row"><span>Chương 03 · Định thức</span><strong>Đang học · 60%</strong></div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn" id="sim-data">Mô phỏng tải tiến độ học tập (1.4s)</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="az-loader.js"></script>
+  <script>
+    const playground = new AZLoader({
+      size: 58,
+      duration: 2.1,
+      opacity: 0.2,
+      surface: 'dark',
+      mode: 'inline',
+      text: 'AZ'
+    }).mount(document.getElementById('playground-stage'));
+
+    new AZLoader({ size: 'lg', surface: 'dark', mode: 'inline' })
+      .mount(document.getElementById('dark-stage'));
+
+    new AZLoader({ size: 'lg', surface: 'light', mode: 'inline' })
+      .mount(document.getElementById('light-stage'));
+
+    // Controls
+    const sizeInp = document.getElementById('ctrl-size');
+    const durInp = document.getElementById('ctrl-duration');
+    const opInp = document.getElementById('ctrl-opacity');
+    const textInp = document.getElementById('ctrl-text');
+    const reducedInp = document.getElementById('ctrl-reduced');
+
+    sizeInp.addEventListener('input', () => {
+      document.getElementById('val-size').textContent = sizeInp.value + 'px';
+      playground.update({ size: Number(sizeInp.value) });
+    });
+    durInp.addEventListener('input', () => {
+      document.getElementById('val-duration').textContent = Number(durInp.value).toFixed(1) + 's';
+      playground.update({ duration: Number(durInp.value) });
+    });
+    opInp.addEventListener('input', () => {
+      document.getElementById('val-opacity').textContent = Number(opInp.value).toFixed(2);
+      playground.update({ opacity: Number(opInp.value) });
+    });
+    textInp.addEventListener('input', () => {
+      playground.update({ text: textInp.value || 'AZ' });
+    });
+    reducedInp.addEventListener('change', () => {
+      playground.update({ reducedMotion: reducedInp.checked });
+    });
+    document.getElementById('color-swatches').addEventListener('click', (e) => {
+      const btn = e.target.closest('.swatch');
+      if (!btn) return;
+      document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+      btn.classList.add('active');
+      playground.update({ color: btn.dataset.color || null });
+    });
+
+    document.getElementById('toggle-theme').addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme;
+      document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+    });
+
+    document.getElementById('test-fullscreen').addEventListener('click', () => {
+      AZLoader.showFullscreen({ size: 'lg', label: 'Đang tải VectorSpace...' });
+      setTimeout(() => AZLoader.hideFullscreen(), 2200);
+    });
+
+    document.getElementById('sim-model').addEventListener('click', () => {
+      const stage = document.getElementById('model-stage');
+      AZLoader.wrap(stage, () => new Promise((r) => setTimeout(r, 1600)), {
+        size: 'md',
+        surface: 'dark',
+        label: 'Đang khởi tạo mô hình 3D...'
+      });
+    });
+
+    document.getElementById('sim-data').addEventListener('click', () => {
+      const stage = document.getElementById('data-stage');
+      AZLoader.wrap(stage, () => new Promise((r) => setTimeout(r, 1400)), {
+        size: 'sm',
+        label: 'Đang đồng bộ dữ liệu tiến độ...'
+      });
+    });
+  </script>
+</body>
+</html>
