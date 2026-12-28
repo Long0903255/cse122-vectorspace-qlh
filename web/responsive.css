@@ -1,0 +1,197 @@
+/* VectorSpace - Mốc 2: responsive bổ sung cho toàn bộ màn hình.
+   File được nạp từ web/style.css để không phải sửa từng trang HTML. */
+
+:where(img, video, canvas, iframe) {
+  max-width: 100%;
+}
+
+:where(.wrap, .shared-wrap, .auth-wrap, .study-area, .study-content,
+  .panel, .card, .progress-left-col, .progress-right-col) {
+  min-width: 0;
+}
+
+:where(.table-wrap, .table-scroll, .table-responsive) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+:where(input, select, textarea) {
+  max-width: 100%;
+}
+
+:where(.btn, button, .text-button) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Common visual states: add data-state to a status container when applicable. */
+.state-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #d5e0ef);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  color: var(--text, #213149);
+  overflow-wrap: anywhere;
+}
+.state-message[data-state="loading"] {
+  background: var(--surface-alt, #f3f6fc);
+  color: var(--muted, #4b5d76);
+}
+.state-message[data-state="empty"] {
+  background: var(--surface-alt, #f3f6fc);
+  color: var(--muted, #4b5d76);
+  border-style: dashed;
+}
+.state-message[data-state="success"] {
+  background: var(--mint-bg, #e0f7f1);
+  border-color: var(--mint, #0d7669);
+}
+.state-message[data-state="error"] {
+  background: var(--red-bg, #fff0f2);
+  border-color: var(--red, #a92f45);
+}
+.state-message[data-state="pending"] {
+  background: var(--orange-bg, #fff0e3);
+  border-color: var(--orange, #93451a);
+}
+
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: min(100% - 40px, 1184px);
+  }
+
+  .hero-grid,
+  .auth-wrap,
+  .public-page > .lesson-lab,
+  .lesson-lab,
+  .progress-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-grid {
+    gap: 26px;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+
+  .study-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-nav ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-head-inline,
+  .section-head,
+  .table-tools,
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    width: min(100% - 28px, 1184px);
+  }
+
+  .hero-grid {
+    padding-block: 34px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .study-nav ol {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x proximity;
+  }
+
+  .study-nav li {
+    flex: 0 0 180px;
+    scroll-snap-align: start;
+  }
+
+  .metrics,
+  .metrics.metrics-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel,
+  .card,
+  .v2d-card {
+    padding: 14px;
+  }
+
+  .panel-head-inline,
+  .section-head,
+  .notification-row {
+    align-items: stretch;
+  }
+
+  .plot-stage {
+    min-height: 220px;
+  }
+
+  dialog,
+  dialog.wide-dialog {
+    width: calc(100% - 20px);
+    max-width: 760px;
+    max-height: calc(100dvh - 20px);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap,
+  .shared-wrap,
+  .auth-wrap {
+    width: calc(100% - 20px);
+  }
+
+  .hero-actions,
+  .top-actions,
+  .view-toggle,
+  .tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn,
+  .shared-submit {
+    width: 100%;
+  }
+
+  .matrix-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
