@@ -195,3 +195,28 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MOC 2 INLINE STYLE CLEANUP */
+.section-heading-spaced { margin-top: 20px; }
+.toolbar-spaced { margin-top: 16px; }
+.reason-required-banner { margin: 12px 0 8px; }
+.reason-error { color: var(--red, #a92f45); }
+.lesson-editor-help { margin-bottom: 12px; }
+.toolbar-spaced-bottom { margin-bottom: 12px; }
+.fit-content { width: fit-content; }
+.panel-spaced-bottom { margin-bottom: 16px; }
+.metrics-spaced-top { margin-top: 12px; }
+.small-spaced { margin: 8px 0; }
+.grade-photo-image { transform-origin: top center; transition: transform 160ms ease; }
+.grade-photo-image[data-zoom="0.5"] { transform: scale(.5); }
+.grade-photo-image[data-zoom="0.75"] { transform: scale(.75); }
+.grade-photo-image[data-zoom="1"] { transform: scale(1); }
+.grade-photo-image[data-zoom="1.25"] { transform: scale(1.25); }
+.grade-photo-image[data-zoom="1.5"] { transform: scale(1.5); }
+.grade-photo-image[data-zoom="1.75"] { transform: scale(1.75); }
+.grade-photo-image[data-zoom="2"] { transform: scale(2); }
+.grade-photo-image[data-zoom="2.25"] { transform: scale(2.25); }
+.grade-photo-image[data-zoom="2.5"] { transform: scale(2.5); }
+.bar-track .bar-fill { display: block; flex: none; width: min(37px, 78%); height: 116px; overflow: visible; }
+.bar-track .bar-fill rect { fill: var(--accent); }
+.v2d-canvas.is-dragging, .lab3d-canvas.is-dragging { cursor: grabbing; }

@@ -564,7 +564,7 @@ function studentOverview(){
          label(g?('Đã chấm: '+g.score+'/'+(g.maxScore||10)):sub?'Đã nộp':'Chưa nộp',g?'green':sub?'blue':'orange')+'</li>';
        }).join('')+'</ul>'+link('matrix-practice','Mở danh sách Bài tập về nhà →','plain-link','','muc=bai-tap-ve-nha')
      : '<p class="small">Hiện chưa có bài tập về nhà nào được giao.</p>')+
-    '<h2 style="margin-top:20px">Bài kiểm tra sắp tới ('+assignedExams.length+')</h2>'+
+    '<h2 class="section-heading-spaced">Bài kiểm tra sắp tới ('+assignedExams.length+')</h2>'+
     (assignedExams.length
      ? '<ul class="overview-list">'+assignedExams.map(ex=>{
         const sub=VSStore.findSubmission('exam',ex.id,account.id);
@@ -580,7 +580,7 @@ function studentOverview(){
         '<li><div><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(msg)+'</small></div>'+link(page,'Xem','text-button','',query)+'</li>'
        ).join('')+'</ul>'+link('notifications','Xem tất cả thông báo →','plain-link')
      : '<p class="small">Chưa có thông báo mới từ giảng viên.</p>')+
-    '<div class="toolbar" style="margin-top:16px">'+
+    '<div class="toolbar toolbar-spaced">'+
      link('matrix-practice','Luyện trắc nghiệm 13 chương','btn btn-secondary','matrix')+
      link('vector-visual','Mở Thực hành 3D','btn btn-secondary','cube')+
     '</div></section>'+
@@ -831,10 +831,10 @@ function editDialog(key,index){
   const isStu=roleVal===roleNames.student;
   const needsReason=index>=0&&(data.role===roleNames.student||data.role===roleNames.teacher);
   const reasonBlock=needsReason
-   ? '<div class="alert-banner warning" style="margin:12px 0 8px"><strong>Bắt buộc lý do chính đáng:</strong> Chỉnh sửa thông tin tài khoản <b>'+escapeHtml(data.role)+'</b> phải nêu rõ lý do hợp lệ để ghi nhận vào Nhật ký hoạt động và thông báo minh bạch tới người dùng.</div>'+
+   ? '<div class="alert-banner warning reason-required-banner"><strong>Bắt buộc lý do chính đáng:</strong> Chỉnh sửa thông tin tài khoản <b>'+escapeHtml(data.role)+'</b> phải nêu rõ lý do hợp lệ để ghi nhận vào Nhật ký hoạt động và thông báo minh bạch tới người dùng.</div>'+
      field('Nhóm lý do chính đáng (bắt buộc)',select('reasonCategory',[['','— Chọn nhóm lý do chính đáng —'],...VSStore.ADMIN_REASON_CATEGORIES],''))+
      field('Mô tả chi tiết lý do (tối thiểu 10 ký tự, ít nhất 3 từ)',textarea('reasonDetail','','required minlength="10" placeholder="Ví dụ: Cập nhật đúng mã sinh viên theo danh sách phòng Đào tạo..."'))+
-     '<p class="small" data-reason-error style="color:var(--red,#a92f45)" hidden></p>'
+     '<p class="small reason-error" data-reason-error role="alert" aria-live="assertive" hidden></p>'
    : '';
   fields=field('Email đăng nhập',input('email','name@example.com',data.email,'email','required'))+
    field('Vai trò',select('role',accountRoles.map(role=>[role,role]),roleVal,'data-user-dialog-role'))+
@@ -1201,3 +1201,7 @@ VSStore.ensureInitialized();
 configurePreview();
 setTheme();
 render();
+if (window.AZLoader) {
+ AZLoader.bindPageTransitions();
+ AZLoader.dismissBoot();
+}

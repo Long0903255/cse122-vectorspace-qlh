@@ -3,7 +3,7 @@
 ## Phạm vi cập nhật trong gói này
 
 - Bổ sung `web/responsive.css` cho các điểm gãy 900px, 680px và 420px.
-- Nạp stylesheet bổ sung từ `web/style.css`; không cần sửa từng tệp HTML.
+- Các trang HTML nạp `az-loader.css` và `responsive.css` sau `style.css`/`study.css`; `az-loader.js` hiển thị trạng thái tải khi khởi tạo và chuyển trang, sau đó được ẩn khi màn hình đầu tiên render xong.
 - Bổ sung kiểu hiển thị dùng chung cho thông báo trạng thái `loading`, `empty`, `success`, `error` và `pending` qua thuộc tính `data-state`.
 - Giữ nguyên `web/style.css`, `web/study.css` và các chức năng JavaScript hiện có; script áp dụng sẽ sao lưu `web/style.css` trước khi thay đổi.
 
@@ -17,6 +17,7 @@
 - [ ] Kiểm tra các trang giảng viên: `lesson-editor.html`, `assignment-manager.html`, `grading.html`, `class-stats.html`.
 - [ ] Kiểm tra các trang quản trị: `admin-users.html`, `admin-courses.html`, `admin-dashboard.html`.
 - [ ] Thử luồng dữ liệu rỗng, dữ liệu có kết quả, lỗi xác thực và thao tác đang xử lý trên các chức năng có hỗ trợ.
+- [ ] Rà soát toàn bộ HTML/JavaScript sinh giao diện, không để lại thuộc tính `style="..."` hoặc thẻ `<style>` inline.
 - [ ] Kiểm tra console trình duyệt, liên kết nội bộ và thao tác bàn phím.
 - [ ] Ghi hình OBS và cập nhật bảng công việc của nhóm.
 
