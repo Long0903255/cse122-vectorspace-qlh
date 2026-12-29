@@ -371,7 +371,7 @@
     } else if (state.editorTab === 2) {
       const overrides = VSStore.getLessonOverrides();
       content = '<section class="card panel"><h2>Lộ trình 13 bài giảng chính thức (Chỉnh sửa trực tiếp)</h2>' +
-        '<p class="small" style="margin-bottom:12px">Bấm <b>Chỉnh sửa</b> để sửa trực tiếp tiêu đề, nội dung, công thức, ví dụ, mô hình 2D/3D và thứ tự khối. Nội dung đã xuất bản sẽ tự đồng bộ sang khu vực sinh viên.</p>' +
+        '<p class="small lesson-editor-help">Bấm <b>Chỉnh sửa</b> để sửa trực tiếp tiêu đề, nội dung, công thức, ví dụ, mô hình 2D/3D và thứ tự khối. Nội dung đã xuất bản sẽ tự đồng bộ sang khu vực sinh viên.</p>' +
         table(['Bài', 'Tiêu đề bài giảng', 'Chế độ mô hình', 'Trạng thái', 'Thao tác'], studyChapters.map((raw, index) => {
           const ch = getMergedChapterById(raw);
           const ov = overrides[raw.id];
@@ -597,7 +597,7 @@
           </div>
           ${label(selected.grade ? ('Điểm: ' + selected.grade.score + ' / ' + selected.maxScore) : 'Chưa chấm', selected.grade ? 'green' : 'orange')}
         </div>
-        ${selected.pdfFileId ? `<div class="toolbar inline-toolbar" style="margin-bottom:12px">
+        ${selected.pdfFileId ? `<div class="toolbar inline-toolbar toolbar-spaced-bottom">
           ${button('Xem lại đề bài PDF', `type="button" data-open-pdf="${escapeHtml(selected.pdfFileId)}" data-pdf-name="${escapeHtml(selected.pdfFileName)}"`, 'btn btn-secondary compact', 'exam')}
         </div>` : ''}
 
@@ -613,7 +613,7 @@
             </div>
           </div>
           ${curImg
-            ? `<div class="photo-zoom-stage"><img data-file-id="${escapeHtml(curImg.id)}" alt="Ảnh bài làm trang ${curIdx + 1}" style="transform:scale(${ui.gradePhotoZoom});transform-origin:top center"></div>`
+            ? `<div class="photo-zoom-stage"><img data-file-id="${escapeHtml(curImg.id)}" alt="Ảnh bài làm trang ${curIdx + 1}" class="grade-photo-image" data-zoom="${ui.gradePhotoZoom}"></div>`
             : '<div class="empty"><p>Bài nộp chưa có ảnh đính kèm.</p></div>'}
           ${imgs.length > 1 ? `<div class="photo-strip">${imgs.map((im, i) =>
             `<button type="button" class="photo-strip-btn${i === curIdx ? ' active' : ''}" data-grade-photo-idx="${i}">
@@ -628,7 +628,7 @@
           ${field('Nhận xét chi tiết cho sinh viên', textarea('comment', ui.gradeDrafts[fbKey]?.comment ?? selected.grade?.comment ?? '', 'required placeholder="Nhận xét từng bước lập luận, lỗi sai cần khắc phục..."'))}
           <div class="field">
             <span>Đính kèm ảnh nhận xét / ảnh bài đã chấm (tùy chọn)</span>
-            <label class="btn btn-secondary compact" style="width:fit-content">
+            <label class="btn btn-secondary compact fit-content">
               <input type="file" accept="image/*" multiple data-upload-feedback-imgs="${escapeHtml(fbKey)}" hidden>
               + Thêm ảnh nhận xét
             </label>
@@ -756,7 +756,7 @@
         ['Hoàn thành bài giảng TB', avgCompletion + '%', 'Trên tổng 13 bài giảng', 'courses'],
         ['Lượt nộp tự luận', totalSubs, 'Tổng BTVN + Bài kiểm tra đã nộp', 'exam']
       ]) +
-      `<section class="card panel" style="margin-bottom:16px">
+      `<section class="card panel panel-spaced-bottom">
         <h2>Bộ lọc & Sắp xếp thống kê</h2>
         <div class="stats-filter-bar">
           ${select('statsClass', [['', 'Tất cả lớp học'], ...classes.map((c) => [c.id, c.code + ' – ' + c.name])], ui.statsClass, 'data-stats-class')}
@@ -765,7 +765,7 @@
           ${select('statsSort', [['name', 'Sắp xếp: Tên A–Z'], ['avg-desc', 'Điểm TB: Cao → Thấp'], ['avg-asc', 'Điểm TB: Thấp → Cao'], ['progress-desc', 'Tiến độ đọc: Cao → Thấp']], ui.statsSort, 'data-stats-sort')}
         </div>
       </section>` +
-      `<section class="card panel" style="margin-bottom:16px">
+      `<section class="card panel panel-spaced-bottom">
         <h2>Bảng thống kê chi tiết sinh viên (${rowsData.length})</h2>
         ${rowsData.length
           ? table(['Họ tên', 'Mã SV', 'Lớp', chapterFilterInfo ? 'Tiến độ chương lọc' : 'Tiến trình đọc', 'Đã đọc / Chưa đọc', chapterFilterInfo ? 'Điểm TN chương' : 'Điểm TN cuối chương', 'Điểm BTVN', 'Điểm kiểm tra', 'Điểm TB', 'Trạng thái', 'Chi tiết'], tableRows)
@@ -775,7 +775,7 @@
         <h2>Phân bố điểm trung bình thực tế (${withAvg.length} sinh viên có điểm)</h2>
         ${withAvg.length
           ? '<div class="bar-chart">' + bins.map((v, i) =>
-            '<div class="bar-item"><div class="bar-track"><b>' + v + '</b><span style="height:' + Math.round((v / maxBin) * 116) + 'px"></span></div><small>' + ['0–2', '>2–4', '>4–6', '>6–8', '>8–10'][i] + '</small></div>'
+            '<div class="bar-item"><div class="bar-track"><b>' + v + '</b><svg class="bar-fill" viewBox="0 0 37 116" role="img" aria-label="' + v + ' sinh viên"><rect x="0" y="' + (116 - Math.round((v / maxBin) * 116)) + '" width="37" height="' + Math.round((v / maxBin) * 116) + '" rx="5"></rect></svg></div><small>' + ['0–2', '>2–4', '>4–6', '>6–8', '>8–10'][i] + '</small></div>'
           ).join('') + '</div>'
           : '<p class="small">Chưa có sinh viên nào có điểm bài tập hoặc bài kiểm tra. Biểu đồ sẽ tự cập nhật ngay khi có kết quả thực tế.</p>'}
       </section>`
@@ -806,7 +806,7 @@
     openDialog(
       '<h2>Hồ sơ học tập: ' + escapeHtml(user.name) + '</h2>' +
       `<p><b>Mã SV:</b> ${escapeHtml(a.studentCode)} · <b>Lớp:</b> ${escapeHtml(a.classCode)} – ${escapeHtml(a.className)} · <b>Trạng thái:</b> ${escapeHtml(a.learningStatus)}</p>` +
-      `<div class="metrics" style="margin-top:12px">
+      `<div class="metrics metrics-spaced-top">
         <div class="card metric"><span>Tiến độ đọc</span><b>${a.completionPercent}%</b><small>${a.readCount}/13 bài đã đọc</small></div>
         <div class="card metric"><span>TB Trắc nghiệm</span><b>${a.chapterQuizAvg ?? '—'}</b><small>Thang 10</small></div>
         <div class="card metric"><span>TB BTVN</span><b>${a.homeworkAvg ?? '—'}</b><small>Tự luận PDF/Ảnh</small></div>
@@ -821,8 +821,8 @@
         d.quizAttempted ? (d.quizBest + '/' + d.quizTotal + ' (' + d.quizScore10 + '/10)') : 'Chưa làm',
         label(d.readDone ? 'Đã đọc' : 'Chưa xong', d.readDone ? 'green' : 'neutral')
       ])) +
-      '<p class="small" style="margin:8px 0"><b>Đã đọc (' + readList.length + '):</b> ' + (readList.map((d) => escapeHtml(d.title)).join(', ') || 'Chưa có') + '</p>' +
-      '<p class="small" style="margin:8px 0"><b>Chưa đọc (' + unreadList.length + '):</b> ' + (unreadList.map((d) => escapeHtml(d.title)).join(', ') || 'Không còn') + '</p>' +
+      '<p class="small small-spaced"><b>Đã đọc (' + readList.length + '):</b> ' + (readList.map((d) => escapeHtml(d.title)).join(', ') || 'Chưa có') + '</p>' +
+      '<p class="small small-spaced"><b>Chưa đọc (' + unreadList.length + '):</b> ' + (unreadList.map((d) => escapeHtml(d.title)).join(', ') || 'Không còn') + '</p>' +
       '<h3>2. Lịch sử nộp BTVN, Bài kiểm tra & Nhận xét giảng viên</h3>' +
       (subRows.length ? table(['Bài tập / Kiểm tra', 'Loại', 'Nộp lúc', 'Điểm', 'Nhận xét GV'], subRows) : '<p class="small">Sinh viên chưa nộp BTVN hoặc Bài kiểm tra nào.</p>') +
       '</div>' +
@@ -1244,7 +1244,7 @@
     if (data.gradeZoom) {
       ui.gradePhotoZoom = Math.max(0.5, Math.min(2.5, ui.gradePhotoZoom + Number(data.gradeZoom)));
       const img = app.querySelector('.photo-zoom-stage img');
-      if (img) img.style.transform = `scale(${ui.gradePhotoZoom})`;
+      if (img) img.dataset.zoom = String(ui.gradePhotoZoom);
       return true;
     }
     if (data.removeFbImg) {
@@ -1274,7 +1274,7 @@
     function reasonFieldsHtml(placeholderText) {
       return field('Nhóm lý do chính đáng (bắt buộc)', select('reasonCategory', [['', '— Chọn nhóm lý do chính đáng —'], ...VSStore.ADMIN_REASON_CATEGORIES], '')) +
         field('Mô tả chi tiết lý do (tối thiểu 10 ký tự, ít nhất 3 từ)', textarea('reasonDetail', '', 'required minlength="10" placeholder="' + escapeHtml(placeholderText) + '"')) +
-        '<p class="small" data-reason-error style="color:var(--red,#a92f45)" hidden></p>';
+        '<p class="small reason-error" data-reason-error role="alert" aria-live="assertive" hidden></p>';
     }
 
     if (data.reject !== undefined && hasPerm('manage_accounts')) {
@@ -1560,7 +1560,7 @@
         '<form id="admin-transfer-reason-form" data-student-id="' + escapeHtml(stuId) + '" data-class-id="' + escapeHtml(newClassId) + '">' +
         field('Nhóm lý do chính đáng (bắt buộc)', select('reasonCategory', [['', '— Chọn nhóm lý do chính đáng —'], ...VSStore.ADMIN_REASON_CATEGORIES], 'Điều chuyển lớp / phân công công tác')) +
         field('Mô tả chi tiết lý do (tối thiểu 10 ký tự, ít nhất 3 từ)', textarea('reasonDetail', '', 'required minlength="10" placeholder="Ví dụ: Điều chuyển theo đơn xin đổi lớp đã được khoa phê duyệt..."')) +
-        '<p class="small" data-reason-error style="color:var(--red,#a92f45)" hidden></p>' +
+        '<p class="small reason-error" data-reason-error role="alert" aria-live="assertive" hidden></p>' +
         '<div class="toolbar">' + button('Hủy', 'type="button" data-close-dialog') +
         button('Xác nhận chuyển lớp', 'type="submit"', 'btn btn-primary', 'check') + '</div></form>'
       );
@@ -1870,7 +1870,7 @@
         '<form id="admin-transfer-reason-form" data-student-id="' + escapeHtml(stuId) + '" data-class-id="' + escapeHtml(classId) + '">' +
         field('Nhóm lý do chính đáng (bắt buộc)', select('reasonCategory', [['', '— Chọn nhóm lý do chính đáng —'], ...VSStore.ADMIN_REASON_CATEGORIES], 'Điều chuyển lớp / phân công công tác')) +
         field('Mô tả chi tiết lý do (tối thiểu 10 ký tự, ít nhất 3 từ)', textarea('reasonDetail', '', 'required minlength="10" placeholder="Ví dụ: Xếp lớp theo danh sách phân bổ sinh viên đầu học kỳ..."')) +
-        '<p class="small" data-reason-error style="color:var(--red,#a92f45)" hidden></p>' +
+        '<p class="small reason-error" data-reason-error role="alert" aria-live="assertive" hidden></p>' +
         '<div class="toolbar">' + button('Hủy', 'type="button" data-close-dialog') +
         button('Xác nhận xếp lớp', 'type="submit"', 'btn btn-primary', 'check') + '</div></form>'
       );

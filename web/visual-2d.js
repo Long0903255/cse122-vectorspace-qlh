@@ -874,7 +874,7 @@
       if (e.button !== 0) return;
       drag = [e.clientX, e.clientY];
       canvas.setPointerCapture(e.pointerId);
-      canvas.style.cursor = 'grabbing';
+      canvas.classList.add('is-dragging');
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!drag) return;
@@ -886,7 +886,7 @@
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => {
       canvas.addEventListener(ev, () => {
         drag = null;
-        canvas.style.cursor = 'grab';
+        canvas.classList.remove('is-dragging');
       });
     });
     canvas.addEventListener('wheel', (e) => {

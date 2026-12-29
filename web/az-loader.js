@@ -118,24 +118,24 @@
             ${maskTexts}
           </mask>
           <radialGradient id="az-gp-${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" style="stop-color:var(--az-sweep-peak);stop-opacity:1"/>
-            <stop offset="42%" style="stop-color:var(--az-sweep-color);stop-opacity:0.92"/>
-            <stop offset="76%" style="stop-color:var(--az-sweep-trail);stop-opacity:0.32"/>
-            <stop offset="100%" style="stop-color:var(--az-sweep-trail);stop-opacity:0"/>
+            <stop offset="0%" stop-color="var(--az-sweep-peak)" stop-opacity="1"/>
+            <stop offset="42%" stop-color="var(--az-sweep-color)" stop-opacity="0.92"/>
+            <stop offset="76%" stop-color="var(--az-sweep-trail)" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="var(--az-sweep-trail)" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="az-gm-${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" style="stop-color:var(--az-sweep-color);stop-opacity:0.95"/>
-            <stop offset="56%" style="stop-color:var(--az-sweep-trail);stop-opacity:0.42"/>
-            <stop offset="100%" style="stop-color:var(--az-sweep-trail);stop-opacity:0"/>
+            <stop offset="0%" stop-color="var(--az-sweep-color)" stop-opacity="0.95"/>
+            <stop offset="56%" stop-color="var(--az-sweep-trail)" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="var(--az-sweep-trail)" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="az-gt-${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" style="stop-color:var(--az-sweep-trail);stop-opacity:0.82"/>
-            <stop offset="100%" style="stop-color:var(--az-sweep-trail);stop-opacity:0"/>
+            <stop offset="0%" stop-color="var(--az-sweep-trail)" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="var(--az-sweep-trail)" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="az-gs-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:var(--az-sweep-peak);stop-opacity:0.62"/>
-            <stop offset="50%" style="stop-color:var(--az-sweep-color);stop-opacity:0.48"/>
-            <stop offset="100%" style="stop-color:var(--az-sweep-peak);stop-opacity:0.62"/>
+            <stop offset="0%" stop-color="var(--az-sweep-peak)" stop-opacity="0.62"/>
+            <stop offset="50%" stop-color="var(--az-sweep-color)" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="var(--az-sweep-peak)" stop-opacity="0.62"/>
           </linearGradient>
         </defs>
 
