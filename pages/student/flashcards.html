@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Đại số tuyến tính — VectorSpace</title>
+  <meta name="description" content="Ôn tập nhanh các khái niệm cốt lõi Đại số tuyến tính với hệ thống Flashcard lật thẻ trực quan và trực giác hình học." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="student" data-page="flashcards">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Student Header (Figma 34:174) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng Sinh viên">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="matrix-practice.html" aria-current="page">Bài tập</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ hiển thị">☀</button>
+        <button class="icon-circle-btn" type="button" aria-label="Thông báo học tập" title="Thông báo">🔔</button>
+        <a class="user-pill" href="my-progress.html">👤 Nguyễn Minh Anh</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động Sinh viên">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill" href="exam-taking.html">Kiểm tra tự luận</a>
+        <a class="nav-pill is-active" href="flashcards.html" aria-current="page">Flashcard ôn nhanh</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 34:201) -->
+  <main id="main-content" class="page-main">
+    <!-- 5 Student Practice Sub-Navigation Pills (Figma 34:202) -->
+    <nav class="sub-nav-pills" aria-label="Phân mục bài tập và ôn luyện">
+      <a class="sub-pill" href="matrix-practice.html">1. Trắc nghiệm cuối chương</a>
+      <a class="sub-pill" href="matrix-practice.html#btvn">2. Bài tập về nhà (PDF/Ảnh)</a>
+      <a class="sub-pill" href="exam-taking.html">3. Bài kiểm tra tự luận (PDF/Ảnh)</a>
+      <a class="sub-pill is-active" href="flashcards.html" aria-current="page">Flashcard ôn nhanh</a>
+      <a class="sub-pill" href="my-progress.html">Tiến độ &amp; Điểm số</a>
+    </nav>
+
+    <!-- Page Heading (Figma 34:215) -->
+    <section class="page-heading" aria-labelledby="flashcards-title">
+      <div class="page-heading-copy">
+        <p class="eyebrow">ÔN TẬP NHANH</p>
+        <h1 id="flashcards-title" class="page-title">Flashcard Đại số tuyến tính</h1>
+        <p class="page-subtitle">
+          Tự trả lời trong đầu, sau đó lật thẻ để kiểm tra bản chất khái niệm.
+        </p>
+      </div>
+      <span class="badge badge-completed" data-hook="flashcard-counter">3 / 7 thẻ đã nhớ</span>
+    </section>
+
+    <!-- Pure-CSS Flippable Flashcard Stage (Figma 34:220) -->
+    <section class="flashcard-wrap" aria-label="Thẻ ghi nhớ tương tác" data-hook="flashcard-stage">
+      <input type="checkbox" id="flashcard-flip" class="flashcard-flip-input" />
+      <label class="flashcard-card" for="flashcard-flip" tabindex="0">
+        <div class="flashcard-front-face">
+          <span class="badge badge-soft">Độc lập tuyến tính · Thẻ 1 / 7</span>
+          <h2 class="flashcard-question">Thế nào là hai vectơ độc lập tuyến tính?</h2>
+          <p class="flashcard-hint">↻ Bấm để lật thẻ xem định nghĩa &amp; trực giác hình học</p>
+        </div>
+
+        <div class="flashcard-back-face">
+          <span class="badge badge-mint">Định nghĩa &amp; Trực giác hình học · Thẻ 1 / 7</span>
+          <p class="flashcard-answer">
+            Hai vectơ u, v độc lập tuyến tính khi phương trình c₁u + c₂v = 0 chỉ có nghiệm tầm thường c₁ = c₂ = 0.
+            Về mặt hình học, u và v không cùng phương (không nằm trên cùng một đường thẳng qua gốc O) nên sinh ra một mặt phẳng 2 chiều.
+          </p>
+          <p class="flashcard-hint">↻ Bấm lại để quay về câu hỏi mặt trước</p>
+        </div>
+      </label>
+
+      <!-- Flashcard Controls (Figma 34:225) -->
+      <div class="flashcard-controls">
+        <button class="btn btn-secondary" type="button" data-hook="fc-prev">← Thẻ trước</button>
+        <button class="btn btn-primary" type="button" data-hook="fc-remembered">✓ Đã nhớ</button>
+        <button class="btn btn-secondary" type="button" data-hook="fc-next">Thẻ sau →</button>
+      </div>
+    </section>
+
+    <!-- UI States Contract Hook -->
+    <details class="ui-states-panel" id="flashcard-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái Flashcard (Loading / Empty / Success / Error / Completed / Disabled)</span>
+        <span class="badge badge-neutral">Mốc 3 Hook</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang nạp bộ thẻ ghi nhớ...</p>
+              <p class="ui-state-desc">Lấy danh sách flashcard theo chương từ mock API.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Chưa có thẻ cần ôn trong chương này</p>
+              <p class="ui-state-desc">Chọn chương khác hoặc đặt lại bộ thẻ để ôn từ đầu.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="completed">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">✓ Đã nhớ 7 / 7 thẻ trong bộ ôn tập!</p>
+              <p class="ui-state-desc">Xuất sắc — bạn có thể chuyển sang làm bài trắc nghiệm.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Không lưu được trạng thái Đã nhớ</p>
+              <p class="ui-state-desc">Vui lòng kiểm tra kết nối lưu trữ cục bộ và thử lại.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Tutor Widget -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Flashcard Thẻ 1/7 · Độc lập tuyến tính</span>
+      </div>
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Dễ hiểu</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Hãy tưởng tượng 2 mũi tên xuất phát từ cùng một điểm: nếu mũi tên thứ hai không nằm đè lên đường thẳng của mũi tên thứ nhất, chúng độc lập tuyến tính!</p>
+          </div>
+        </div>
+      </div>
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-flashcards">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-flashcards" class="ai-composer-input" type="text" placeholder="Hỏi ví dụ trực quan cho thẻ hiện tại..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
