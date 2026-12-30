@@ -1,0 +1,417 @@
+/* ==========================================================================
+   VectorSpace AI Tutor Mini-Chat & Floating FAB Styles (SV1)
+   Synced 1:1 with Figma 05b · Component — AI Tutor Chat Panel (Node 33:396)
+   ========================================================================== */
+
+.ai-tutor-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ai-chat-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Floating Action Button Row */
+.ai-fab-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-fab-tooltip {
+  background: var(--text-heading);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.ai-fab-row:hover .ai-fab-tooltip,
+.ai-fab:focus-visible + .ai-fab-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ai-fab {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-hover-edge);
+  background: var(--brand-gradient-diag);
+  box-shadow: var(--shadow-fab);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ai-fab:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.ai-fab img {
+  width: 30px;
+  height: 30px;
+}
+
+/* Mini-Chat Panel (430px desktop, responsive mobile sheet) */
+.ai-panel {
+  display: none;
+  width: 430px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 110px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hover-edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.ai-chat-toggle-input:checked ~ .ai-panel {
+  display: flex;
+}
+
+/* Panel Header */
+.ai-panel-header {
+  background: var(--bg-blue-tint);
+  border-bottom: 1px solid var(--border-line);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-panel-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ai-avatar-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--brand-gradient-diag);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-avatar-badge img {
+  width: 22px;
+  height: 22px;
+}
+
+.ai-panel-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ai-panel-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-heading);
+  line-height: 1.2;
+}
+
+.ai-panel-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--status-mint);
+  line-height: 1.2;
+}
+
+.ai-panel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ai-ctrl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ai-ctrl-btn:hover {
+  border-color: var(--border-hover-edge);
+  color: var(--text-heading);
+}
+
+/* Context Strip */
+.ai-context-bar {
+  background: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-line);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.ai-context-label {
+  color: var(--text-muted);
+}
+
+.ai-context-value {
+  font-weight: 700;
+  color: var(--brand-accent);
+}
+
+/* 4 Teaching Mode Tabs */
+.ai-mode-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-line);
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.ai-mode-btn {
+  padding: 7px 6px;
+  border-radius: 9px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ai-mode-btn:hover {
+  border-color: var(--border-hover-edge);
+  color: var(--text-heading);
+}
+
+.ai-mode-btn.is-active {
+  background: var(--brand-button);
+  border-color: var(--brand-button);
+  color: var(--text-inverse);
+}
+
+/* Messages Stream */
+.ai-messages {
+  background: var(--bg-base);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 270px;
+}
+
+.ai-msg-user-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ai-msg-user {
+  max-width: 84%;
+  background: var(--brand-button);
+  color: var(--text-inverse);
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ai-msg-bot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.ai-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-model-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ai-msg-bot {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.ai-formula-line {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-heading);
+  padding-left: 8px;
+}
+
+.ai-rag-box {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 9px;
+  padding: 9px;
+}
+
+.ai-rag-summary {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ai-rag-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ai-rag-list {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Quick Prompt Suggestions */
+.ai-quick-prompts {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-line);
+  border-bottom: 1px solid var(--border-line);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-prompt-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-body);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ai-prompt-chip:hover {
+  border-color: var(--border-hover-edge);
+  background: var(--bg-soft);
+  color: var(--brand-accent);
+}
+
+/* Composer Input Bar */
+.ai-composer {
+  background: var(--bg-surface);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-composer-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-body);
+}
+
+.ai-composer-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ai-composer-input:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+}
+
+/* Mobile Responsive AI Tutor Panel */
+@media (max-width: 520px) {
+  .ai-tutor-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ai-fab-tooltip {
+    display: none;
+  }
+
+  .ai-fab {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ai-fab img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ai-panel {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 90px);
+    border-radius: 16px;
+  }
+
+  .ai-mode-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-messages {
+    max-height: 220px;
+  }
+}
