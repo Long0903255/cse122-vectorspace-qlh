@@ -596,3 +596,554 @@ ol {
   align-items: center;
   gap: 10px;
 }
+
+/* --------------------------------------------------------------------------
+   4. SHARED NAVIGATION, SIDEBAR, PAGE SHELL & FOOTER
+   -------------------------------------------------------------------------- */
+
+/* 4.1 Header & Top Navigation (Guest & Student) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  width: 100%;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-line);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 14px var(--space-9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: var(--brand-gradient-diag);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 22px;
+  height: 22px;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+.brand-wordmark span {
+  color: var(--brand-accent);
+}
+
+.top-links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-pill);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-pill:hover {
+  color: var(--text-heading);
+  background: rgba(232, 240, 253, 0.55);
+}
+
+.nav-pill.is-active,
+.nav-pill[aria-current="page"] {
+  background: var(--bg-soft);
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
+.top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+
+.study-reading-meter {
+  width: 196px;
+  padding: 6px 10px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.meter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.meter-label {
+  color: var(--brand-accent);
+}
+
+.meter-time {
+  color: var(--text-heading);
+}
+
+/* Pure-CSS Mobile Navigation Drawer Controls */
+.nav-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-toggle-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+}
+
+/* Sub-Navigation Pills (Student Practice / Exam / Flashcards) */
+.sub-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sub-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-body);
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sub-pill:hover {
+  border-color: var(--border-hover-edge);
+  background: var(--bg-surface-alt);
+}
+
+.sub-pill.is-active,
+.sub-pill[aria-current="page"] {
+  background: var(--bg-soft);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
+/* 4.2 Main Content Shell & Section Headers */
+.page-main {
+  width: 100%;
+  max-width: calc(var(--container-max) + 64px);
+  margin: 0 auto;
+  padding: var(--space-9) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  flex: 1 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.page-heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 900px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* 4.3 Reusable Sidebar Pattern (Lesson View, Vector Lab, Teacher/Admin) */
+.sidebar-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.sidebar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  position: sticky;
+  top: 96px;
+}
+
+.sidebar-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--text-heading);
+  padding: var(--space-1) 6px var(--space-2);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 7px var(--space-2);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--text-body);
+  transition: background-color var(--transition-fast);
+}
+
+.sidebar-item:hover {
+  background: var(--bg-surface-alt);
+}
+
+.sidebar-item.is-active {
+  background: var(--bg-soft);
+  color: var(--brand-accent);
+  font-weight: 700;
+}
+
+.sidebar-item.is-locked {
+  opacity: 0.72;
+}
+
+/* 4.4 Shared Site Footer */
+.site-footer {
+  margin-top: auto;
+  width: 100%;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-line);
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: calc(var(--container-max) + 64px);
+  margin: 0 auto;
+  padding: 22px var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.footer-tagline {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand-accent);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   5. UI STATES SYSTEM (4 Primary + 4 Secondary States)
+      Primary:   Loading, Empty, Success, Error
+      Secondary: Disabled, Pending, Rejected, Completed
+   -------------------------------------------------------------------------- */
+.ui-state-box {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.ui-state-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ui-state-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ui-state-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.ui-state-desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Primary 1: Loading */
+.ui-state-box[data-state="loading"],
+.state-loading {
+  background: var(--bg-blue-tint);
+  border-color: var(--border-hover-edge);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--border-line);
+  border-top-color: var(--brand-accent);
+  flex-shrink: 0;
+  animation: vs-spin 0.8s linear infinite;
+}
+
+@keyframes vs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bg-surface-alt) 25%, var(--bg-soft) 50%, var(--bg-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: vs-shimmer 1.4s ease infinite;
+}
+
+@keyframes vs-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Primary 2: Empty */
+.ui-state-box[data-state="empty"],
+.state-empty {
+  background: var(--bg-surface-alt);
+  border-style: dashed;
+  border-color: var(--border-hover-edge);
+}
+
+/* Primary 3: Success */
+.ui-state-box[data-state="success"],
+.state-success {
+  background: var(--status-mint-bg);
+  border-color: var(--status-mint);
+}
+
+.ui-state-box[data-state="success"] .ui-state-title,
+.state-success .ui-state-title {
+  color: var(--status-mint);
+}
+
+/* Primary 4: Error */
+.ui-state-box[data-state="error"],
+.state-error {
+  background: var(--status-red-bg);
+  border-color: var(--status-red);
+}
+
+.ui-state-box[data-state="error"] .ui-state-title,
+.state-error .ui-state-title {
+  color: var(--status-red);
+}
+
+/* Secondary 1: Disabled */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.is-disabled,
+[data-state="disabled"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Secondary 2: Pending */
+.ui-state-box[data-state="pending"],
+.state-pending {
+  background: var(--status-orange-bg);
+  border-color: var(--status-orange);
+}
+
+.ui-state-box[data-state="pending"] .ui-state-title,
+.state-pending .ui-state-title {
+  color: var(--status-orange);
+}
+
+/* Secondary 3: Rejected */
+.ui-state-box[data-state="rejected"],
+.state-rejected {
+  background: var(--status-red-bg);
+  border-color: var(--status-red);
+}
+
+.ui-state-box[data-state="rejected"] .ui-state-title,
+.state-rejected .ui-state-title {
+  color: var(--status-red);
+}
+
+/* Secondary 4: Completed */
+.ui-state-box[data-state="completed"],
+.state-completed {
+  background: var(--status-mint-bg);
+  border-color: var(--status-mint);
+}
+
+.ui-state-box[data-state="completed"] .ui-state-title,
+.state-completed .ui-state-title {
+  color: var(--status-mint);
+}
+
+/* Alert Banners */
+.alert-banner {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.alert-banner-warning {
+  background: var(--status-orange-bg);
+  border-color: var(--status-orange);
+  color: var(--status-orange);
+}
+
+.alert-banner-success {
+  background: var(--status-mint-bg);
+  border-color: var(--status-mint);
+  color: var(--status-mint);
+}
+
+.alert-banner-error {
+  background: var(--status-red-bg);
+  border-color: var(--status-red);
+  color: var(--status-red);
+}
+
+/* Collapsible UI States Panel (Mốc 3 Data Hooks) */
+.ui-states-panel {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+}
+
+.ui-states-summary {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ui-states-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-states-grid {
+  margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.is-hidden {
+  display: none;
+}
