@@ -2081,3 +2081,208 @@ ol {
   align-items: center;
   gap: 12px;
 }
+
+/* --------------------------------------------------------------------------
+   9. UI STATES SYSTEM (4 Primary + 4 Secondary States)
+      Primary:   Loading, Empty, Success, Error
+      Secondary: Disabled, Pending, Rejected, Completed
+   -------------------------------------------------------------------------- */
+.ui-state-box {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ui-state-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ui-state-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ui-state-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.ui-state-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Primary 1: Loading */
+.ui-state-box[data-state="loading"],
+.state-loading {
+  background: var(--bg-blue-tint);
+  border-color: var(--border-hover-edge);
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--border-line);
+  border-top-color: var(--brand-accent);
+  flex-shrink: 0;
+  animation: vs-spin 0.8s linear infinite;
+}
+
+@keyframes vs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bg-surface-alt) 25%, var(--bg-soft) 50%, var(--bg-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: vs-shimmer 1.4s ease infinite;
+}
+
+@keyframes vs-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Primary 2: Empty */
+.ui-state-box[data-state="empty"],
+.state-empty {
+  background: var(--bg-surface-alt);
+  border-style: dashed;
+  border-color: var(--border-hover-edge);
+}
+
+/* Primary 3: Success */
+.ui-state-box[data-state="success"],
+.state-success {
+  background: var(--status-mint-bg);
+  border-color: var(--status-mint);
+}
+
+.ui-state-box[data-state="success"] .ui-state-title,
+.state-success .ui-state-title {
+  color: var(--status-mint);
+}
+
+/* Primary 4: Error */
+.ui-state-box[data-state="error"],
+.state-error {
+  background: var(--status-red-bg);
+  border-color: var(--status-red);
+}
+
+.ui-state-box[data-state="error"] .ui-state-title,
+.state-error .ui-state-title {
+  color: var(--status-red);
+}
+
+/* Secondary 1: Disabled */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.is-disabled,
+[data-state="disabled"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Secondary 2: Pending */
+.ui-state-box[data-state="pending"],
+.state-pending {
+  background: var(--status-orange-bg);
+  border-color: var(--status-orange);
+}
+
+.ui-state-box[data-state="pending"] .ui-state-title,
+.state-pending .ui-state-title {
+  color: var(--status-orange);
+}
+
+/* Secondary 3: Rejected */
+.ui-state-box[data-state="rejected"],
+.state-rejected {
+  background: var(--status-red-bg);
+  border-color: var(--status-red);
+}
+
+.ui-state-box[data-state="rejected"] .ui-state-title,
+.state-rejected .ui-state-title {
+  color: var(--status-red);
+}
+
+/* Secondary 4: Completed */
+.ui-state-box[data-state="completed"],
+.state-completed {
+  background: var(--status-mint-bg);
+  border-color: var(--status-mint);
+}
+
+.ui-state-box[data-state="completed"] .ui-state-title,
+.state-completed .ui-state-title {
+  color: var(--status-mint);
+}
+
+/* Collapsible UI States Preview & Mốc 3 Data State Hooks */
+.ui-states-panel {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+}
+
+.ui-states-summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ui-states-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-states-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
