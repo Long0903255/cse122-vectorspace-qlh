@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài kiểm tra tự luận (Đề PDF &amp; Nộp ảnh) — VectorSpace</title>
+  <meta name="description" content="Xem đề kiểm tra tự luận PDF, tải lên nhiều ảnh chụp bài làm (JPG, PNG, WEBP) và theo dõi trạng thái nộp bài Đại số tuyến tính." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="student" data-page="exam-taking">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Student Header (Figma 34:85) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng Sinh viên">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="matrix-practice.html" aria-current="page">Bài tập</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ hiển thị">☀</button>
+        <button class="icon-circle-btn" type="button" aria-label="Thông báo học tập" title="Thông báo">🔔</button>
+        <a class="user-pill" href="my-progress.html">👤 Nguyễn Minh Anh</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động Sinh viên">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill is-active" href="exam-taking.html" aria-current="page">Kiểm tra tự luận</a>
+        <a class="nav-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 34:112) -->
+  <main id="main-content" class="page-main">
+    <!-- 5 Student Practice Sub-Navigation Pills (Figma 34:113) -->
+    <nav class="sub-nav-pills" aria-label="Phân mục bài tập và ôn luyện">
+      <a class="sub-pill" href="matrix-practice.html">1. Trắc nghiệm cuối chương</a>
+      <a class="sub-pill" href="matrix-practice.html#btvn">2. Bài tập về nhà (PDF/Ảnh)</a>
+      <a class="sub-pill is-active" href="exam-taking.html" aria-current="page">3. Bài kiểm tra tự luận (PDF/Ảnh)</a>
+      <a class="sub-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+      <a class="sub-pill" href="my-progress.html">Tiến độ &amp; Điểm số</a>
+    </nav>
+
+    <!-- Page Heading (Figma 34:124) -->
+    <section class="page-heading" aria-labelledby="exam-heading">
+      <div class="page-heading-copy">
+        <p class="eyebrow">KIỂM TRA TỰ LUẬN</p>
+        <h1 id="exam-heading" class="page-title">Bài kiểm tra tự luận (Đề PDF &amp; Nộp ảnh bài làm)</h1>
+        <p class="page-subtitle">
+          Xem trực tiếp đề bài PDF, làm bài ra giấy rồi chụp ảnh rõ nét tải lên hệ thống (IndexedDB).
+        </p>
+      </div>
+    </section>
+
+    <!-- Active Exam Card (Figma 34:129) -->
+    <article class="exam-card" aria-labelledby="midterm-exam-title" data-hook="exam-card">
+      <div class="exam-card-head">
+        <h2 id="midterm-exam-title" class="exam-title">Kiểm tra giữa kỳ · Chương 1–5 (Đại số tuyến tính)</h2>
+        <span class="badge badge-pending">Đang mở · Chưa nộp</span>
+      </div>
+
+      <div class="exam-meta-bar">
+        <span>Bắt đầu: 05/02/2027 09:00</span>
+        <span class="exam-deadline">Hạn nộp: 05/02/2027 11:00</span>
+        <span class="exam-scale">Thang điểm: 10</span>
+      </div>
+
+      <div class="pdf-attach-bar">
+        <span class="pdf-filename">📄 De_Kiem_Tra_Giua_Ky_DSTT.pdf</span>
+        <div class="pdf-actions">
+          <a class="btn btn-secondary btn-sm" href="#pdf-preview-modal">Mở &amp; đọc PDF</a>
+          <a class="btn btn-secondary btn-sm" href="#pdf-preview-modal">Tải PDF</a>
+        </div>
+      </div>
+
+      <label class="upload-dropzone" for="exam-images-upload">
+        <input
+          id="exam-images-upload"
+          class="sr-only"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp"
+          multiple
+        />
+        <span class="upload-dropzone-title">+ Chọn hoặc thêm nhiều ảnh chụp bài làm (JPG, PNG, WEBP)</span>
+        <span class="upload-dropzone-sub">
+          Có thể chọn nhiều trang cùng lúc. Ảnh bài làm được lưu an toàn trong IndexedDB.
+        </span>
+      </label>
+
+      <div class="upload-file-list" aria-label="Danh sách ảnh bài làm đã chọn">
+        <span class="upload-file-chip">🖼 Trang_01_Cau1_Cau2.jpg (1.2 MB)</span>
+        <span class="upload-file-chip">🖼 Trang_02_Cau3_KhurGauss.jpg (1.4 MB)</span>
+      </div>
+
+      <div class="think-actions-row">
+        <button class="btn btn-primary" type="button" data-hook="submit-exam-btn">Nộp bài kiểm tra (2 ảnh)</button>
+        <a class="btn btn-secondary" href="my-progress.html">Xem lịch sử nộp bài</a>
+      </div>
+    </article>
+
+    <!-- UI States Contract Hook (4 Primary + 4 Secondary States) -->
+    <details class="ui-states-panel" id="exam-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái nộp bài kiểm tra (Loading / Empty / Success / Error / Pending / Rejected / Completed / Disabled)</span>
+        <span class="badge badge-neutral">8 trạng thái UI</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang tải ảnh bài làm lên IndexedDB...</p>
+              <p class="ui-state-desc">Vui lòng không đóng trình duyệt khi đang nộp bài.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Chưa có ảnh bài làm nào được chọn</p>
+              <p class="ui-state-desc">Chụp rõ nét từng trang bài làm và tải lên định dạng JPG/PNG.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">✓ Đã nộp bài thành công (2 ảnh)</p>
+              <p class="ui-state-desc">Bài làm đang chờ giảng viên chấm điểm và phản hồi.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Định dạng tệp không hợp lệ</p>
+              <p class="ui-state-desc">Chỉ chấp nhận ảnh JPG, PNG, WEBP dưới 10 MB mỗi ảnh.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="pending">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">● Chờ giảng viên chấm điểm (Pending)</p>
+              <p class="ui-state-desc">Hệ thống sẽ thông báo ngay khi có điểm chi tiết.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="rejected">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">✕ Ảnh mờ — Yêu cầu nộp lại (Rejected)</p>
+              <p class="ui-state-desc">Trang 2 bị thiếu ánh sáng, vui lòng chụp lại rõ chữ.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="completed">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">✓ Đã chấm điểm: 9.0 / 10 (Completed)</p>
+              <p class="ui-state-desc">Trình bày mạch lạc, đúng phương pháp khử Gauss-Jordan.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Hết thời gian nộp bài (Disabled)</p>
+              <p class="ui-state-desc">Nút nộp bài bị vô hiệu hóa khi đã quá hạn nộp.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" disabled>Đã đóng nộp</button>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PDF Preview Modal (pure CSS :target) -->
+  <div id="pdf-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="pdf-modal-title" class="modal-title">📄 De_Kiem_Tra_Giua_Ky_DSTT.pdf</h2>
+          <p class="modal-subtitle">Đề kiểm tra tự luận Chương 1–5 · Thời gian làm bài 120 phút · Thang điểm 10.</p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng xem trước PDF">✕</a>
+      </div>
+      <div class="step-row">
+        <span class="step-num-badge">1</span>
+        <div class="step-copy">
+          <h3 class="step-heading">Câu 1 (3.0 điểm) — Phép toán vectơ &amp; ma trận</h3>
+          <p class="step-desc">Tính tích vô hướng, góc giữa hai vectơ trong ℝ³ và tích ma trận AB.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-num-badge">2</span>
+        <div class="step-copy">
+          <h3 class="step-heading">Câu 2 (4.0 điểm) — Hệ phương trình tuyến tính &amp; Khử Gauss</h3>
+          <p class="step-desc">Đưa ma trận mở rộng về dạng bậc thang rút gọn và biện luận nghiệm theo tham số m.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-num-badge">3</span>
+        <div class="step-copy">
+          <h3 class="step-heading">Câu 3 (3.0 điểm) — Định thức, Cơ sở &amp; Số chiều</h3>
+          <p class="step-desc">Chứng minh hệ vectơ độc lập tuyến tính và tìm cơ sở của không gian nghiệm.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-sm" href="#">Đóng xem trước</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Tutor Widget -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Kiểm tra tự luận · Chế độ hỗ trợ quy trình nộp bài</span>
+      </div>
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Hỏi đáp</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Trong giờ kiểm tra tự luận, AI Tutor chỉ hỗ trợ giải đáp quy định chụp ảnh rõ nét, định dạng JPG/PNG/WEBP và kiểm tra thứ tự trang trước khi nộp.</p>
+          </div>
+        </div>
+      </div>
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-exam">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-exam" class="ai-composer-input" type="text" placeholder="Hỏi về quy định nộp bài tự luận..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
