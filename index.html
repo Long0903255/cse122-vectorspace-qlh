@@ -2,11 +2,351 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./web/index.html" />
-  <script>window.location.replace("./web/index.html");</script>
-  <title>VectorSpace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VectorSpace — Đại số tuyến tính trong không gian 2D &amp; 3D</title>
+  <meta name="description" content="Nền tảng học Đại số tuyến tính tương tác 2D &amp; 3D với 13 bài giảng tư duy 7 phần, 130 bài tập trắc nghiệm, 24 mô hình thực hành 3D Oxyz và AI Tutor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/ai-chat.css" />
 </head>
-<body>
-  <a href="./web/index.html">Vào VectorSpace</a>
+<body data-role="guest" data-page="home">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Shared Guest Header (Figma 32:133) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng chính">
+        <a class="nav-pill is-active" href="index.html" aria-current="page">Trang chủ</a>
+        <a class="nav-pill" href="pages/guest/courses.html">Bài giảng</a>
+        <a class="nav-pill" href="pages/guest/vector-visual.html">Thực hành 3D</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ giao diện sáng/tối" title="Chế độ hiển thị">☀</button>
+        <a class="btn btn-secondary btn-sm btn-header-hide" href="#auth-modal">Đăng nhập</a>
+        <a class="btn btn-primary btn-sm btn-header-hide" href="#register-modal">Đăng ký</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<= 960px) -->
+    <nav class="mobile-drawer" aria-label="Điều hướng di động">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill is-active" href="index.html" aria-current="page">Trang chủ</a>
+        <a class="nav-pill" href="pages/guest/courses.html">Bài giảng</a>
+        <a class="nav-pill" href="pages/guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="pages/student/lesson-view.html">Không gian Sinh viên</a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <a class="btn btn-secondary btn-sm" href="#auth-modal">Đăng nhập</a>
+        <a class="btn btn-primary btn-sm" href="#register-modal">Đăng ký</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 32:156) -->
+  <main id="main-content" class="page-main">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">ĐẠI SỐ TUYẾN TÍNH TƯƠNG TÁC</p>
+        <h1 id="hero-heading" class="hero-title">Đại số tuyến tính trong không gian 2D &amp; 3D</h1>
+        <p class="hero-desc">
+          Nền tảng chuyên biệt cho sinh viên CNTT &amp; Trí tuệ nhân tạo với 13 bài giảng tư duy 7 phần (A–G), 130 bài tập trắc nghiệm, 24 mô hình thực hành 3D Oxyz và trợ lý AI Tutor đồng hành 24/7.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="pages/guest/courses.html">Khám phá 13 bài giảng</a>
+          <a class="btn btn-secondary" href="pages/guest/vector-visual.html">Mở Thực hành 3D</a>
+        </div>
+      </div>
+
+      <article class="hero-visual-card" aria-label="Minh họa ma trận như một phép biến đổi 3D">
+        <div class="visual-card-head">
+          <h2 class="visual-card-title">🧊 Ma trận như một phép biến đổi</h2>
+          <span class="badge badge-soft">3D</span>
+        </div>
+        <div class="visual-plot-frame">
+          <img
+            src="assets/images/hero-transform-3d.svg"
+            alt="Mô phỏng 3D khối lập phương đơn vị sau phép biến đổi tuyến tính A"
+            width="516"
+            height="316"
+          />
+        </div>
+        <div class="visual-card-foot">
+          <p class="visual-caption">● Khối lập phương sau biến đổi tuyến tính A</p>
+          <a class="btn btn-primary btn-sm" href="pages/guest/vector-visual.html">▶ Chạy mô phỏng</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Curriculum Preview Section -->
+    <section aria-labelledby="roadmap-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">LỘ TRÌNH HỌC</p>
+          <h2 id="roadmap-heading" class="section-title">Từ vectơ đến không gian &amp; SVD</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="pages/guest/courses.html">Xem toàn bộ 13 chương</a>
+      </div>
+    </section>
+
+    <section class="chapter-preview-grid" aria-label="5 chương nền tảng đầu tiên">
+      <article class="chapter-preview-card">
+        <span class="badge badge-soft">Chương 1</span>
+        <h3 class="chapter-card-title">Véc tơ và Ma trận</h3>
+        <p class="chapter-card-desc">Tọa độ, tích vô hướng, phép nhân ma trận và bản chất biến đổi.</p>
+        <a class="btn-text-link" href="pages/student/lesson-view.html">Xem bài mẫu →</a>
+      </article>
+
+      <article class="chapter-preview-card">
+        <span class="badge badge-soft">Chương 2</span>
+        <h3 class="chapter-card-title">Hệ phương trình tuyến tính</h3>
+        <p class="chapter-card-desc">Phép khử Gauss, dạng bậc thang và ma trận nghịch đảo.</p>
+        <a class="btn-text-link" href="pages/guest/courses.html#chuong-2">Xem trong lộ trình →</a>
+      </article>
+
+      <article class="chapter-preview-card">
+        <span class="badge badge-soft">Chương 3</span>
+        <h3 class="chapter-card-title">Định thức &amp; Khả nghịch</h3>
+        <p class="chapter-card-desc">Ý nghĩa diện tích, thể tích và định lý Cramer.</p>
+        <a class="btn-text-link" href="pages/guest/courses.html#chuong-3">Xem trong lộ trình →</a>
+      </article>
+
+      <article class="chapter-preview-card">
+        <span class="badge badge-soft">Chương 4</span>
+        <h3 class="chapter-card-title">Không gian vectơ</h3>
+        <p class="chapter-card-desc">Không gian con, độc lập tuyến tính, cơ sở và số chiều.</p>
+        <a class="btn-text-link" href="pages/guest/courses.html#chuong-4">Xem trong lộ trình →</a>
+      </article>
+
+      <article class="chapter-preview-card">
+        <span class="badge badge-soft">Chương 5</span>
+        <h3 class="chapter-card-title">Ánh xạ tuyến tính</h3>
+        <p class="chapter-card-desc">Nhân (Ker), ảnh (Im) và biểu diễn ma trận của ánh xạ.</p>
+        <a class="btn-text-link" href="pages/guest/courses.html#chuong-5">Xem trong lộ trình →</a>
+      </article>
+    </section>
+
+    <!-- Bottom Registration CTA Banner -->
+    <section class="cta-banner" aria-labelledby="cta-heading">
+      <div class="cta-banner-copy">
+        <h2 id="cta-heading" class="cta-banner-title">Hiểu bản chất hình học qua từng công thức</h2>
+        <p class="cta-banner-desc">
+          Đăng ký tài khoản sinh viên, hoàn thiện Mã SV &amp; Lớp học để học trọn bộ 13 bài giảng tư duy, luyện 130 bài tập, dùng AI Tutor và nộp bài tự luận PDF/ảnh.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="#register-modal">Đăng ký học ngay</a>
+    </section>
+
+    <!-- UI States Contract Hook (Loading / Empty / Success / Error) -->
+    <details class="ui-states-panel" id="home-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái dữ liệu trang chủ (Loading / Empty / Success / Error — sẵn sàng Mốc 3)</span>
+        <span class="badge badge-neutral">4 trạng thái UI</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang tải lộ trình học...</p>
+              <p class="ui-state-desc">Đang đồng bộ danh sách 13 chương từ mock API.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Chưa có khóa học công khai</p>
+              <p class="ui-state-desc">Vui lòng thử lại sau hoặc làm mới dữ liệu lộ trình.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đã sẵn sàng 13 chương &amp; 24 mô hình 3D</p>
+              <p class="ui-state-desc">Dữ liệu bài giảng mẫu và phòng Lab hoạt động bình thường.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Không thể tải dữ liệu lộ trình</p>
+              <p class="ui-state-desc">Kiểm tra kết nối mock API và bấm tải lại trang.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Shared Site Footer (Figma 32:238) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="pages/guest/courses.html">Bài giảng</a>
+        <a href="pages/guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Login Modal (pure CSS :target, links directly into Student workspace) -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="auth-modal-title" class="modal-title">Đăng nhập VectorSpace</h2>
+          <p class="modal-subtitle">Truy cập không gian học tập Sinh viên (Mốc 2 — Giao diện tĩnh).</p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email sinh viên</label>
+        <input id="login-email" class="form-input" type="email" placeholder="sv2026001@vectorspace.edu.vn" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-pass">Mật khẩu</label>
+        <input id="login-pass" class="form-input" type="password" placeholder="••••••••" />
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="pages/student/lesson-view.html">Vào không gian Sinh viên</a>
+        <a class="btn btn-secondary" href="pages/student/my-progress.html">Xem tiến độ mẫu</a>
+        <a class="btn btn-secondary" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Register Modal -->
+  <div id="register-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="register-modal-title" class="modal-title">Đăng ký tài khoản Sinh viên</h2>
+          <p class="modal-subtitle">Hoàn thiện Mã SV &amp; Lớp học để mở khóa lộ trình 13 chương.</p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Họ và tên</label>
+        <input id="reg-name" class="form-input" type="text" placeholder="Nguyễn Minh Anh" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-code">Mã sinh viên &amp; Lớp</label>
+        <input id="reg-code" class="form-input" type="text" placeholder="SV2026001 · K66-AI1" />
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="pages/student/lesson-view.html">Tạo tài khoản &amp; Bắt đầu học</a>
+        <a class="btn btn-secondary" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Tutor FAB & Mini-Chat Panel (Figma 33:396) -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat" title="Mở rộng">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại" title="Làm mới">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor" title="Đóng">✕</label>
+        </div>
+      </div>
+
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Trang chủ · Khám phá Đại số tuyến tính 2D &amp; 3D</span>
+      </div>
+
+      <div class="ai-mode-bar" role="tablist" aria-label="Chế độ trợ lý AI">
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+
+      <div class="ai-messages">
+        <div class="ai-msg-user-wrap">
+          <div class="ai-msg-user">
+            Em chưa hiểu tại sao tích vô hướng u·v = 0 lại suy ra hai vectơ vuông góc?
+          </div>
+        </div>
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Gợi mở tư duy</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Câu hỏi rất hay! Nhìn lại công thức Phần C:</p>
+            <p class="ai-formula-line">u · v = ‖u‖ · ‖v‖ · cos θ</p>
+            <p>Nếu u ≠ 0 và v ≠ 0 thì ‖u‖, ‖v‖ &gt; 0. Khi tích bằng 0, bạn suy ra điều gì về cos θ?</p>
+            <details class="ai-rag-box" open>
+              <summary class="ai-rag-summary">▾ Nguồn tham chiếu (2)</summary>
+              <ul class="ai-rag-list">
+                <li>• Chương 01: Véc tơ và Ma trận · Phần C (Giáo trình gốc)</li>
+                <li>• Chương 01 · Ví dụ 1: Góc và độ tương đồng (Tư duy)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-quick-prompts">
+        <button class="ai-prompt-chip" type="button">Tại sao cần học?</button>
+        <button class="ai-prompt-chip" type="button">Trực giác công thức</button>
+        <button class="ai-prompt-chip" type="button">Liên hệ AI / ML</button>
+        <button class="ai-prompt-chip" type="button">Tạo bài tự luyện</button>
+      </div>
+
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-home">Đặt câu hỏi cho AI Tutor</label>
+        <input
+          id="ai-input-home"
+          class="ai-composer-input"
+          type="text"
+          placeholder="Đặt câu hỏi về bài học hiện tại (Enter để gửi)..."
+        />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor" title="Mở AI Tutor">
+        <img src="assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
 </body>
 </html>
