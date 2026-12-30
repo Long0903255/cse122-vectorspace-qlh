@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan quản trị – VectorSpace</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body class="admin-page" data-admin-page="dashboard">
+  <a class="admin-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <!-- Top Navigation Bar (Figma 1:1) -->
+  <header class="admin-header">
+    <div class="admin-topbar">
+      <a class="vs-brand" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="vs-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </span>
+        <span>Vector<span class="vs-brand-accent">Space</span></span>
+      </a>
+
+      <nav class="admin-nav-rail" aria-label="Điều hướng Quản trị viên">
+        <a class="admin-nav-link is-active" data-nav-key="tong-quan" href="admin-dashboard.html">Tổng quan</a>
+        <a class="admin-nav-link" data-nav-key="tai-khoan" href="admin-users.html">Tài khoản</a>
+        <a class="admin-nav-link" data-nav-key="lop-hoc" href="admin-users.html?muc=lop-hoc">Lớp học</a>
+        <a class="admin-nav-link" data-nav-key="phan-quyen" href="admin-users.html?muc=phan-quyen">Phân quyền</a>
+        <a class="admin-nav-link" data-nav-key="noi-dung" href="admin-courses.html">Nội dung</a>
+        <a class="admin-nav-link" data-nav-key="he-thong" href="admin-dashboard.html?muc=he-thong">Hệ thống</a>
+      </nav>
+
+      <div class="admin-topbar-actions">
+        <button type="button" class="admin-icon-btn" id="themeToggleBtn" aria-label="Chuyển đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a class="admin-icon-btn" href="#notificationsArea" aria-label="Xem khu vực thông báo quản trị" title="Thông báo quản trị">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="admin-notif-dot" aria-hidden="true"></span>
+        </a>
+
+        <span class="admin-role-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Quản trị viên</span>
+        </span>
+
+        <button type="button" class="admin-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="admin-mobile-nav" id="mobileNavDrawer" aria-label="Điều hướng di động">
+      <div class="admin-mobile-nav-list">
+        <a class="admin-nav-link is-active" data-nav-key="tong-quan" href="admin-dashboard.html">Tổng quan</a>
+        <a class="admin-nav-link" data-nav-key="tai-khoan" href="admin-users.html">Tài khoản</a>
+        <a class="admin-nav-link" data-nav-key="lop-hoc" href="admin-users.html?muc=lop-hoc">Lớp học</a>
+        <a class="admin-nav-link" data-nav-key="phan-quyen" href="admin-users.html?muc=phan-quyen">Phân quyền</a>
+        <a class="admin-nav-link" data-nav-key="noi-dung" href="admin-courses.html">Nội dung</a>
+        <a class="admin-nav-link" data-nav-key="he-thong" href="admin-dashboard.html?muc=he-thong">Hệ thống</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <!-- ================================================================
+         VIEW 1: TỔNG QUAN QUẢN TRỊ (Figma Frame 15)
+         ================================================================ -->
+    <section id="view-tong-quan" data-section-key="tong-quan" aria-labelledby="dashboardHeading">
+      <div class="admin-page-head">
+        <div>
+          <p class="admin-eyebrow">QUẢN TRỊ</p>
+          <h1 class="admin-page-title" id="dashboardHeading">Tổng quan quản trị</h1>
+          <p class="admin-page-subtitle">Theo dõi tài khoản, lớp học, khóa học, hoạt động vận hành và bảng phân quyền hệ thống.</p>
+        </div>
+        <div class="admin-head-actions">
+          <a class="vs-btn vs-btn-primary" href="admin-users.html">Quản lý tài khoản</a>
+          <a class="vs-btn vs-btn-secondary" href="admin-users.html?muc=lop-hoc">Quản lý lớp</a>
+        </div>
+      </div>
+
+      <!-- 2 Hero KPI Cards (Figma Frame 15) -->
+      <div class="admin-kpi-grid" aria-label="Chỉ số chính theo thiết kế Figma">
+        <article class="admin-kpi-card">
+          <p class="admin-kpi-label">Tổng số người dùng</p>
+          <p class="admin-kpi-value" id="kpiTotalUsers">124</p>
+          <p class="admin-kpi-meta" id="kpiPendingUsers">3 yêu cầu chờ duyệt</p>
+        </article>
+
+        <article class="admin-kpi-card">
+          <p class="admin-kpi-label">Lớp học chuẩn</p>
+          <p class="admin-kpi-value" id="kpiTotalClasses">6</p>
+          <p class="admin-kpi-meta" id="kpiAssignedStudents">115 sinh viên đã gán lớp</p>
+        </article>
+      </div>
+
+      <!-- Secondary Key Metrics (Courses & Weekly Activity) -->
+      <div class="admin-kpi-grid" aria-label="Chỉ số khóa học và hoạt động">
+        <article class="admin-kpi-card">
+          <p class="admin-kpi-label">Tổng số khóa học &amp; học phần</p>
+          <p class="admin-kpi-value" id="kpiTotalCourses">4</p>
+          <p class="admin-kpi-meta">13 bài giảng · 130 câu trắc nghiệm · 24 mô hình 3D</p>
+        </article>
+
+        <article class="admin-kpi-card">
+          <p class="admin-kpi-label">Thống kê hoạt động (7 ngày)</p>
+          <p class="admin-kpi-value" id="kpiWeeklyEvents">34</p>
+          <p class="admin-kpi-meta">18 lượt duyệt/gán lớp · 16 cập nhật học liệu</p>
+        </article>
+      </div>
+
+      <!-- Role Distribution & 7-Day Activity Chart -->
+      <div class="admin-stats-grid" aria-label="Thống kê vai trò và biểu đồ hoạt động">
+        <section class="admin-card" aria-labelledby="roleStatsTitle">
+          <h2 class="admin-stat-panel-title" id="roleStatsTitle">
+            <span>Thống kê tài khoản theo vai trò</span>
+            <span class="vs-badge vs-badge--blue">124 tài khoản</span>
+          </h2>
+
+          <div class="admin-bar-list">
+            <div class="admin-bar-row">
+              <div class="admin-bar-meta">
+                <span>Sinh viên</span>
+                <strong>115 (92,7%)</strong>
+              </div>
+              <div class="admin-bar-track" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="Tỷ lệ sinh viên">
+                <div class="admin-bar-fill admin-bar-fill--student"></div>
+              </div>
+            </div>
+
+            <div class="admin-bar-row">
+              <div class="admin-bar-meta">
+                <span>Giảng viên</span>
+                <strong>6 (4,8%)</strong>
+              </div>
+              <div class="admin-bar-track" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" aria-label="Tỷ lệ giảng viên">
+                <div class="admin-bar-fill admin-bar-fill--teacher"></div>
+              </div>
+            </div>
+
+            <div class="admin-bar-row">
+              <div class="admin-bar-meta">
+                <span>Quản trị viên</span>
+                <strong>3 (2,5%)</strong>
+              </div>
+              <div class="admin-bar-track" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="100" aria-label="Tỷ lệ quản trị viên">
+                <div class="admin-bar-fill admin-bar-fill--admin"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-chip-summary">
+            <span class="vs-badge vs-badge--mint">Hoạt động: 118</span>
+            <span class="vs-badge vs-badge--orange">Chờ duyệt: 3</span>
+            <span class="vs-badge vs-badge--red">Vô hiệu hóa: 3</span>
+          </div>
+        </section>
+
+        <section class="admin-card" aria-labelledby="activityChartTitle">
+          <h2 class="admin-stat-panel-title" id="activityChartTitle">
+            <span>Biểu đồ hoạt động hệ thống</span>
+            <span class="vs-badge vs-badge--mint">7 ngày gần nhất</span>
+          </h2>
+
+          <div class="admin-chart-grid" role="img" aria-label="Biểu đồ cột số hoạt động theo ngày: Thứ 2 có 3, Thứ 3 có 5, Thứ 4 có 6, Thứ 5 có 7, Thứ 6 có 8, Thứ 7 có 2, Chủ nhật có 3">
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">3</span>
+              <span class="admin-chart-bar admin-chart-bar--h38"></span>
+              <span class="admin-chart-day">T2</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">5</span>
+              <span class="admin-chart-bar admin-chart-bar--h64"></span>
+              <span class="admin-chart-day">T3</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">6</span>
+              <span class="admin-chart-bar admin-chart-bar--h76"></span>
+              <span class="admin-chart-day">T4</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">7</span>
+              <span class="admin-chart-bar admin-chart-bar--h76"></span>
+              <span class="admin-chart-day">T5</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">8</span>
+              <span class="admin-chart-bar admin-chart-bar--h92"></span>
+              <span class="admin-chart-day">T6</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">2</span>
+              <span class="admin-chart-bar admin-chart-bar--h44"></span>
+              <span class="admin-chart-day">T7</span>
+            </div>
+            <div class="admin-chart-col">
+              <span class="admin-chart-val">3</span>
+              <span class="admin-chart-bar admin-chart-bar--h52"></span>
+              <span class="admin-chart-day">CN</span>
+            </div>
+          </div>
+
+          <p class="admin-chart-caption">Số liệu mẫu Mốc 2 — sẽ đồng bộ tự động với <code>db.json</code> khi SV2 hoàn tất API contract ở Mốc 3.</p>
+        </section>
+      </div>
+
+      <!-- Recent Activity Log + Admin Notifications Area -->
+      <div class="admin-dashboard-bottom">
+        <section class="admin-card" aria-labelledby="activityLogTitle">
+          <div class="admin-card-head">
+            <h2 class="admin-card-title" id="activityLogTitle">Nhật ký hoạt động gần đây</h2>
+            <span class="admin-result-count" id="logCountText">Hiển thị 4 hoạt động</span>
+          </div>
+
+          <div class="admin-toolbar">
+            <div class="admin-search-wrap">
+              <svg class="admin-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input type="search" class="admin-input" id="logSearchInput" placeholder="Tìm tài khoản hoặc hoạt động..." aria-label="Tìm kiếm nhật ký hoạt động" />
+            </div>
+            <select class="admin-select" id="logActorFilter" aria-label="Lọc theo tác nhân">
+              <option value="all">Tất cả tác nhân</option>
+              <option value="Admin Hệ thống">Admin Hệ thống</option>
+              <option value="Giảng viên">Giảng viên</option>
+            </select>
+          </div>
+
+          <div class="admin-state-box" id="dashboardStateBox" data-state="success" hidden role="status" aria-live="polite"></div>
+
+          <div class="admin-table-scroll" id="activityTableWrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Tài khoản</th>
+                  <th scope="col">Hoạt động</th>
+                </tr>
+              </thead>
+              <tbody id="activityLogBody">
+                <tr data-actor="Admin Hệ thống">
+                  <td>30/12/2026 09:15</td>
+                  <td>Admin Hệ thống</td>
+                  <td>Phê duyệt tài khoản sinh viên SV2026045 vào lớp K66-AI1</td>
+                </tr>
+                <tr data-actor="Giảng viên">
+                  <td>29/12/2026 16:40</td>
+                  <td>TS. Trần Quang Huy</td>
+                  <td>Cập nhật đề BTVN Chương 2: Phép khử Gauss</td>
+                </tr>
+                <tr data-actor="Admin Hệ thống">
+                  <td>29/12/2026 14:12</td>
+                  <td>Admin Hệ thống</td>
+                  <td>Cập nhật ma trận phân quyền tách biệt Giảng viên và Quản trị viên</td>
+                </tr>
+                <tr data-actor="Giảng viên">
+                  <td>28/12/2026 10:05</td>
+                  <td>ThS. Nguyễn Lan Hương</td>
+                  <td>Xuất bản mô phỏng 3D Không gian con cho lớp K66-KHDL1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-state-bar" aria-label="Kiểm thử trạng thái dữ liệu Mốc 2">
+            <span>Trạng thái dữ liệu (QA):</span>
+            <button type="button" class="admin-state-chip is-active" data-preview-state="normal" data-target="dashboard">Mặc định</button>
+            <button type="button" class="admin-state-chip" data-preview-state="loading" data-target="dashboard">Đang tải</button>
+            <button type="button" class="admin-state-chip" data-preview-state="empty" data-target="dashboard">Rỗng</button>
+            <button type="button" class="admin-state-chip" data-preview-state="error" data-target="dashboard">Lỗi</button>
+          </div>
+        </section>
+
+        <!-- Admin Notifications Area -->
+        <aside class="admin-card" id="notificationsArea" aria-labelledby="notificationsTitle">
+          <div class="admin-card-head">
+            <h2 class="admin-card-title" id="notificationsTitle">Khu vực thông báo</h2>
+            <span class="vs-badge vs-badge--orange">3 mới</span>
+          </div>
+
+          <ul class="admin-notif-list">
+            <li class="admin-notif-item admin-notif-item--warn">
+              <div class="admin-notif-head">
+                <p class="admin-notif-title">3 sinh viên chờ duyệt &amp; gán lớp</p>
+                <span class="admin-notif-time">Hôm nay</span>
+              </div>
+              <p class="admin-notif-desc">Đỗ Quốc Bảo và 2 tài khoản mới đăng ký cần xác nhận lớp chuẩn trước buổi học tuần tới.</p>
+            </li>
+
+            <li class="admin-notif-item admin-notif-item--info">
+              <div class="admin-notif-head">
+                <p class="admin-notif-title">Cập nhật cấu trúc học liệu Chương 11–13</p>
+                <span class="admin-notif-time">29/12/2026</span>
+              </div>
+              <p class="admin-notif-desc">Học phần VS-LA04 đang ở trạng thái Bản nháp, chờ rà soát thứ tự chương trước khi mở công khai.</p>
+            </li>
+
+            <li class="admin-notif-item admin-notif-item--mint">
+              <div class="admin-notif-head">
+                <p class="admin-notif-title">Xác nhận quy tắc tách quyền GV/Admin</p>
+                <span class="admin-notif-time">29/12/2026</span>
+              </div>
+              <p class="admin-notif-desc">Quyền soạn bài tập PDF và chấm điểm tự luận ảnh được khóa độc quyền cho vai trò Giảng viên.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: CẤU HÌNH HỆ THỐNG (Figma Frame 19b - ?muc=he-thong)
+         ================================================================ -->
+    <section id="view-he-thong" data-section-key="he-thong" hidden aria-labelledby="systemConfigHeading">
+      <div class="admin-page-head">
+        <div>
+          <p class="admin-eyebrow">QUẢN TRỊ</p>
+          <h1 class="admin-page-title" id="systemConfigHeading">Cấu hình hệ thống &amp; Nhật ký</h1>
+          <p class="admin-page-subtitle">Thiết lập tên nền tảng, chính sách đăng ký tài khoản sinh viên và tra cứu nhật ký vận hành.</p>
+        </div>
+        <div class="admin-head-actions">
+          <a class="vs-btn vs-btn-secondary" href="admin-dashboard.html">Quay lại Tổng quan</a>
+        </div>
+      </div>
+
+      <section class="admin-card admin-settings-card" aria-labelledby="platformConfigTitle">
+        <h2 class="admin-card-title" id="platformConfigTitle">Cấu hình nền tảng VectorSpace</h2>
+
+        <div class="admin-state-box" id="systemConfigFeedback" data-state="success" hidden role="status" aria-live="polite"></div>
+
+        <form id="systemConfigForm" novalidate>
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="platformNameInput">Tên hiển thị nền tảng</label>
+            <input
+              type="text"
+              class="admin-input"
+              id="platformNameInput"
+              name="platformName"
+              value="VectorSpace — Đại số tuyến tính trực quan 2D/3D & AI Tutor"
+              required
+            />
+          </div>
+
+          <label class="admin-checkbox-row" for="allowSelfRegisterInput">
+            <input type="checkbox" id="allowSelfRegisterInput" name="allowSelfRegister" checked />
+            <span>Cho phép sinh viên tự đăng ký tài khoản (bắt buộc hoàn thiện Mã SV &amp; Lớp học)</span>
+          </label>
+
+          <button type="submit" class="vs-btn vs-btn-primary" id="saveSystemConfigBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Lưu cấu hình hệ thống</span>
+          </button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- Footer (Figma 1:1) -->
+  <footer class="admin-footer">
+    <div class="admin-footer-inner">
+      <a class="vs-brand" href="../../index.html">
+        <span class="vs-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </span>
+        <span>Vector<span class="vs-brand-accent">Space</span></span>
+      </a>
+
+      <p class="admin-footer-caption">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+
+      <div class="admin-footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Mini-Chat (Per docs/ai-chat-spec.md) -->
+  <div class="ai-fab-wrap">
+    <span class="ai-fab-pill">AI Tutor · Kéo để di chuyển</span>
+    <button type="button" class="ai-fab-btn" id="aiChatToggleBtn" aria-expanded="false" aria-controls="aiChatPanel" aria-label="Mở VectorSpace AI Tutor">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="8" width="16" height="11" rx="3" />
+        <path d="M12 4v4" />
+        <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+        <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+        <path d="M2 13h2M20 13h2" />
+      </svg>
+    </button>
+  </div>
+
+  <aside class="ai-chat-panel" id="aiChatPanel" hidden aria-label="VectorSpace AI Tutor">
+    <div class="ai-chat-head">
+      <div class="ai-chat-brand">
+        <span class="ai-chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="3" />
+            <path d="M12 4v4" />
+            <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+            <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <p class="ai-chat-title">VectorSpace AI Tutor</p>
+          <p class="ai-chat-status">● Dữ liệu hỏi đáp mẫu · Xem trước Mốc 2</p>
+        </div>
+      </div>
+      <button type="button" class="admin-icon-btn" id="aiChatCloseBtn" aria-label="Đóng khung AI Tutor">✕</button>
+    </div>
+
+    <div class="ai-chat-context">
+      Ngữ cảnh: <strong>Quản trị viên · Tổng quan hệ thống</strong>
+    </div>
+
+    <div class="ai-chat-modes" role="tablist" aria-label="Chế độ trả lời AI">
+      <button type="button" class="ai-mode-pill is-active" data-ai-mode="Gợi mở tư duy">Gợi mở tư duy</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Hỏi đáp">Hỏi đáp</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Dễ hiểu">Dễ hiểu</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Luyện tập">Luyện tập</button>
+    </div>
+
+    <div class="ai-chat-body" id="aiChatMessages">
+      <div class="ai-msg-bot">
+        Xin chào Quản trị viên! Khung AI mini-chat đang ở chế độ xem trước Mốc 2 theo đặc tả <code>docs/ai-chat-spec.md</code>.
+      </div>
+    </div>
+
+    <div class="ai-chat-quick">
+      <button type="button" class="ai-quick-btn" data-ai-prompt="Quy tắc kiểm soát sửa tài khoản là gì?">Quy tắc sửa tài khoản</button>
+      <button type="button" class="ai-quick-btn" data-ai-prompt="Phân tách quyền giữa Giảng viên và Admin?">Phân tách quyền GV/Admin</button>
+    </div>
+
+    <form class="ai-chat-form" id="aiChatForm">
+      <input type="text" class="admin-input" id="aiChatInput" placeholder="Đặt câu hỏi về trang hiện tại (Enter để gửi)..." aria-label="Nhập câu hỏi cho AI Tutor" />
+      <button type="submit" class="vs-btn vs-btn-primary vs-btn-sm">Gửi</button>
+    </form>
+  </aside>
+
+  <script src="admin-ui.js" defer></script>
+</body>
+</html>
