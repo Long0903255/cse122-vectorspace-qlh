@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập trắc nghiệm &amp; Luyện tập Ma trận — VectorSpace</title>
+  <meta name="description" content="Luyện tập 130 câu trắc nghiệm Đại số tuyến tính theo 13 chương, giải thích chi tiết từng bước và quản lý bài tập về nhà." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="student" data-page="matrix-practice">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Student Header (Figma 34:3) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng Sinh viên">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="matrix-practice.html" aria-current="page">Bài tập</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ hiển thị">☀</button>
+        <button class="icon-circle-btn" type="button" aria-label="Thông báo học tập" title="Thông báo">🔔</button>
+        <a class="user-pill" href="my-progress.html">👤 Nguyễn Minh Anh</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động Sinh viên">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="matrix-practice.html" aria-current="page">Bài tập</a>
+        <a class="nav-pill" href="exam-taking.html">Kiểm tra tự luận</a>
+        <a class="nav-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 34:30) -->
+  <main id="main-content" class="page-main">
+    <!-- 5 Student Practice Sub-Navigation Pills (Figma 34:31) -->
+    <nav class="sub-nav-pills" aria-label="Phân mục bài tập và ôn luyện">
+      <a class="sub-pill is-active" href="matrix-practice.html" aria-current="page">1. Trắc nghiệm cuối chương</a>
+      <a class="sub-pill" href="#btvn">2. Bài tập về nhà (PDF/Ảnh)</a>
+      <a class="sub-pill" href="exam-taking.html">3. Bài kiểm tra tự luận (PDF/Ảnh)</a>
+      <a class="sub-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+      <a class="sub-pill" href="my-progress.html">Tiến độ &amp; Điểm số</a>
+    </nav>
+
+    <!-- Page Heading (Figma 34:42) -->
+    <section class="page-heading" aria-labelledby="practice-title">
+      <div class="page-heading-copy">
+        <p class="eyebrow">LUYỆN TẬP · TRẮC NGHIỆM 13 CHƯƠNG</p>
+        <h1 id="practice-title" class="page-title">Bài tập trắc nghiệm Chương 01: Véc tơ và Ma trận</h1>
+        <p class="page-subtitle">
+          10 câu hỏi theo 4 mức độ từ cơ bản đến ứng dụng thực tế. Chấm điểm tự động và giải thích ngay sau khi nộp.
+        </p>
+      </div>
+    </section>
+
+    <!-- Question 1 Card — Success / Correct Answer State (Figma 34:47) -->
+    <article class="quiz-card quiz-card-correct" aria-labelledby="q1-heading" data-hook="quiz-question-1">
+      <span class="badge badge-mint">Mức 1 · Câu 1 / 10 · Đáp án đúng</span>
+      <h2 id="q1-heading" class="quiz-question">
+        Trong ℝ³, tổng của hai vectơ u = (1, 2, 0) và v = (2, −1, 3) bằng bao nhiêu?
+      </h2>
+      <div class="quiz-options" role="radiogroup" aria-labelledby="q1-heading">
+        <label class="quiz-option is-correct">
+          <span>A. (3, 1, 3)</span>
+          <span class="badge badge-mint">✓ Đúng</span>
+        </label>
+        <label class="quiz-option">
+          <span>B. (2, −2, 0)</span>
+        </label>
+        <label class="quiz-option">
+          <span>C. (3, 3, 3)</span>
+        </label>
+        <label class="quiz-option">
+          <span>D. (−1, 3, −3)</span>
+        </label>
+      </div>
+      <div class="quiz-explain" role="status">
+        Giải thích: Cộng từng tọa độ tương ứng: (1+2, 2+(−1), 0+3) = (3, 1, 3).
+      </div>
+    </article>
+
+    <!-- Question 2 Card — Interactive Matrix Practice Ready for Mốc 3 -->
+    <article class="quiz-card" aria-labelledby="q2-heading" data-hook="quiz-question-2">
+      <span class="badge badge-soft">Mức 2 · Câu 2 / 10 · Phép nhân ma trận</span>
+      <h2 id="q2-heading" class="quiz-question">
+        Cho ma trận A kích thước 2×3 và ma trận B kích thước 3×4. Ma trận tích AB có kích thước bao nhiêu?
+      </h2>
+      <div class="quiz-options" role="radiogroup" aria-labelledby="q2-heading">
+        <label class="quiz-option">
+          <span>A. 3×3</span>
+        </label>
+        <label class="quiz-option">
+          <span>B. 2×4</span>
+        </label>
+        <label class="quiz-option">
+          <span>C. 4×2</span>
+        </label>
+        <label class="quiz-option">
+          <span>D. Không xác định được phép nhân</span>
+        </label>
+      </div>
+      <div class="think-actions-row">
+        <button class="btn btn-primary btn-sm" type="button">Kiểm tra đáp án</button>
+        <button class="btn btn-secondary btn-sm" type="button">Xem gợi ý từng bước</button>
+        <button class="btn btn-secondary btn-sm" type="button" disabled>Câu tiếp theo →</button>
+      </div>
+    </article>
+
+    <!-- Homework Section (#btvn anchor) -->
+    <section id="btvn" class="card" aria-labelledby="btvn-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">2. BÀI TẬP VỀ NHÀ (PDF / ẢNH)</p>
+          <h2 id="btvn-title" class="progress-card-title">Danh sách bài tập về nhà Chương 1–3</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="my-progress.html#modal-btvn">Xem chi tiết điểm BTVN →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tên bài tập</th>
+              <th>Hạn nộp</th>
+              <th>Trạng thái</th>
+              <th>Điểm</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BTVN Chương 1: Vectơ &amp; Ma trận</td>
+              <td>15/01/2027</td>
+              <td><span class="badge badge-completed">Đã chấm</span></td>
+              <td><strong>8.5 / 10</strong></td>
+              <td><a class="btn-text-link" href="my-progress.html#modal-btvn">Xem nhận xét</a></td>
+            </tr>
+            <tr>
+              <td>BTVN Chương 2: Phép khử Gauss</td>
+              <td>22/01/2027</td>
+              <td><span class="badge badge-pending">Chưa chấm</span></td>
+              <td>—</td>
+              <td><a class="btn-text-link" href="exam-taking.html">Xem ảnh đã nộp</a></td>
+            </tr>
+            <tr>
+              <td>BTVN Chương 3: Định thức</td>
+              <td>05/02/2027</td>
+              <td><span class="badge badge-neutral">Chưa nộp</span></td>
+              <td>—</td>
+              <td><a class="btn-text-link" href="exam-taking.html">Nộp bài ngay →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- UI States Contract Hook -->
+    <details class="ui-states-panel" id="practice-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái luyện tập ma trận (Loading / Empty / Success / Error / Disabled)</span>
+        <span class="badge badge-neutral">Mốc 3 Hook</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang chấm điểm trắc nghiệm...</p>
+              <p class="ui-state-desc">Đối chiếu đáp án và tạo lời giải từng bước.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Chưa có câu hỏi nào cho bộ lọc này</p>
+              <p class="ui-state-desc">Hãy chọn chương đã mở khóa để bắt đầu luyện tập.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Hoàn thành bài tập Chương 01 · 9/10 điểm</p>
+              <p class="ui-state-desc">Kết quả đã được lưu vào bảng tiến độ của bạn.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Vui lòng chọn ít nhất một đáp án</p>
+              <p class="ui-state-desc">Không thể gửi bài khi câu hỏi đang bỏ trống.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Tutor Widget -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Trắc nghiệm Chương 01 · Véc tơ và Ma trận</span>
+      </div>
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Luyện tập</button>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Luyện tập</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Cần gợi ý cho Câu 2 về điều kiện nhân ma trận A(m×n) · B(n×p) không? Hãy kiểm tra số cột của A và số hàng của B!</p>
+          </div>
+        </div>
+      </div>
+      <div class="ai-quick-prompts">
+        <button class="ai-prompt-chip" type="button">Gợi ý Câu 2</button>
+        <button class="ai-prompt-chip" type="button">Tạo câu hỏi tương tự</button>
+      </div>
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-practice">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-practice" class="ai-composer-input" type="text" placeholder="Hỏi cách giải bài tập ma trận..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
