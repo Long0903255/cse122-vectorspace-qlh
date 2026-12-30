@@ -399,11 +399,16 @@ ol {
 
 /* 3.3 Cards & Content Surfaces */
 .card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .card-accent {
@@ -423,6 +428,7 @@ ol {
   flex-direction: column;
   gap: 6px;
   width: 100%;
+  min-width: 0;
 }
 
 .form-label {
@@ -476,6 +482,8 @@ ol {
 /* 3.5 Tables (Safe horizontal scroll inside wrapper, never overflows body) */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--border-line);
   border-radius: var(--radius-lg);
@@ -843,6 +851,10 @@ ol {
   grid-template-columns: 240px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
+}
+
+.sidebar-shell > * {
+  min-width: 0;
 }
 
 .sidebar-card {
