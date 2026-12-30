@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiến độ học tập &amp; Bảng điểm — VectorSpace</title>
+  <meta name="description" content="Theo dõi tiến độ học tập 13 chương, điểm bài tập về nhà, điểm bài kiểm tra và lịch sử nộp bài thực tế của sinh viên." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="student" data-page="my-progress">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Student Header (Figma 34:256) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng Sinh viên">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill is-active" href="my-progress.html" aria-current="page">Tiến độ</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ hiển thị">☀</button>
+        <button class="icon-circle-btn" type="button" aria-label="Thông báo học tập" title="Thông báo">🔔</button>
+        <a class="user-pill" href="my-progress.html">👤 Nguyễn Minh Anh</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động Sinh viên">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill" href="lesson-view.html">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill" href="exam-taking.html">Kiểm tra tự luận</a>
+        <a class="nav-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill is-active" href="my-progress.html" aria-current="page">Tiến độ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 34:283) -->
+  <main id="main-content" class="page-main">
+    <section class="page-heading" aria-labelledby="progress-title">
+      <div class="page-heading-copy">
+        <p class="eyebrow">KẾT QUẢ HỌC TẬP THỰC TẾ</p>
+        <h1 id="progress-title" class="page-title">Tiến độ học tập</h1>
+        <p class="page-subtitle">
+          Sinh viên: Nguyễn Minh Anh · Mã SV: SV2026001 · Lớp: K66-AI1
+        </p>
+      </div>
+      <a class="btn btn-primary" href="../guest/courses.html">Mở lộ trình 13 bài giảng</a>
+    </section>
+
+    <!-- 2-Column Progress Layout (Figma 34:291) -->
+    <section class="progress-two-col" aria-label="Tổng hợp tiến độ 13 chương và điểm số">
+      <!-- Left Column: 13 Chapters Progress (Figma 34:292) -->
+      <article class="progress-left-card" aria-labelledby="chapters-progress-title" data-hook="progress-chapters">
+        <h2 id="chapters-progress-title" class="progress-card-title">Tiến độ học tập 13 chương</h2>
+        <p class="progress-card-sub">
+          Hoàn thành bài giảng khi đọc đủ 100% nội dung và tối thiểu 20 phút học chủ động.
+        </p>
+
+        <div class="chapter-progress-row">
+          <a class="chapter-progress-name" href="lesson-view.html">Chương 01: Véc tơ và Ma trận</a>
+          <span class="chapter-progress-time">100% · 21:15</span>
+          <span class="chapter-progress-quiz">9 / 10 (9/10)</span>
+          <span class="badge badge-completed">Đã hoàn thành</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <a class="chapter-progress-name" href="lesson-view.html">Chương 02: Hệ PT tuyến tính &amp; Gauss</a>
+          <span class="chapter-progress-time">75% · 12:30</span>
+          <span class="chapter-progress-quiz">8 / 10 (8/10)</span>
+          <span class="badge badge-soft">Đang học</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 03: Định thức &amp; Nghịch đảo</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 04: Không gian véc tơ</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 05: Độc lập TT &amp; Cơ sở</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 06: Không gian con &amp; Hạng</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 07: Ánh xạ tuyến tính</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 08: Trị riêng &amp; Véc tơ riêng</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 09: Chéo hóa ma trận</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 10: Tích vô hướng &amp; Trực giao</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 11: Phép chiếu vuông góc</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 12: Dạng toàn phương</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+
+        <div class="chapter-progress-row">
+          <span class="chapter-progress-name">Chương 13: Phân rã SVD &amp; Ứng dụng</span>
+          <span class="chapter-progress-time">0% · 00:00</span>
+          <span class="chapter-progress-quiz">Chưa làm</span>
+          <span class="badge badge-neutral">Chưa bắt đầu</span>
+        </div>
+      </article>
+
+      <!-- Right Column: Score Cards & Submission History (Figma 34:373) -->
+      <div class="progress-right-col">
+        <a class="score-summary-link" href="#modal-btvn">
+          <div>
+            <h2 class="score-summary-title">Điểm bài tập về nhà</h2>
+            <p class="score-summary-sub">1 bài đã chấm · 1 bài chờ chấm</p>
+          </div>
+          <span class="btn-text-link">Xem điểm từng bài →</span>
+        </a>
+
+        <a class="score-summary-link" href="#modal-exam">
+          <div>
+            <h2 class="score-summary-title">Điểm bài kiểm tra</h2>
+            <p class="score-summary-sub">1 / 1 bài đã có điểm</p>
+          </div>
+          <span class="btn-text-link">Xem điểm từng bài →</span>
+        </a>
+
+        <article class="history-card" aria-labelledby="history-title" data-hook="submission-history">
+          <h2 id="history-title" class="progress-card-title">Lịch sử nộp bài</h2>
+
+          <div class="history-item">
+            <div>
+              <p class="history-item-title">BTVN Chương 1: Vectơ &amp; Ma trận</p>
+              <p class="history-item-meta">14/01/2027 · 3 ảnh · BTVN</p>
+            </div>
+            <span class="badge badge-completed">8.5 / 10</span>
+          </div>
+
+          <div class="history-item">
+            <div>
+              <p class="history-item-title">BTVN Chương 2: Khử Gauss</p>
+              <p class="history-item-meta">22/01/2027 · 2 ảnh · BTVN</p>
+            </div>
+            <span class="badge badge-pending">Chưa chấm</span>
+          </div>
+
+          <div class="history-item">
+            <div>
+              <p class="history-item-title">Kiểm tra giữa kỳ Chương 1–5</p>
+              <p class="history-item-meta">05/02/2027 · 4 ảnh · Bài kiểm tra</p>
+            </div>
+            <span class="badge badge-completed">9.0 / 10</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- UI States Contract Hook -->
+    <details class="ui-states-panel" id="progress-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái bảng điểm &amp; tiến độ (Loading / Empty / Success / Error / Pending / Rejected / Completed)</span>
+        <span class="badge badge-neutral">Mốc 3 Hook</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang tổng hợp bảng điểm thực tế...</p>
+              <p class="ui-state-desc">Đang nạp lịch sử 13 chương và bài nộp từ db.json.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Chưa có bài nộp nào</p>
+              <p class="ui-state-desc">Hãy hoàn thành bài giảng và nộp BTVN đầu tiên của bạn.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Dữ liệu tiến độ đã đồng bộ mới nhất</p>
+              <p class="ui-state-desc">1 chương hoàn thành · 1 chương đang học · 2 bài đã có điểm.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Không tải được lịch sử nộp bài</p>
+              <p class="ui-state-desc">Vui lòng tải lại trang hoặc kiểm tra dịch vụ mock API.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Modal 08b: Chi tiết điểm bài tập về nhà (Exact Figma 34:427) -->
+  <div id="modal-btvn" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-btvn-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-btvn-title" class="modal-title">Điểm bài tập về nhà</h2>
+          <p class="modal-subtitle">
+            Danh sách điểm thực tế từng bài của sinh viên Nguyễn Minh Anh (không tính điểm trung bình gộp).
+          </p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+
+      <div class="score-detail-row">
+        <span class="score-detail-name">BTVN Chương 1: Vectơ &amp; Ma trận</span>
+        <span class="badge badge-completed">Đã chấm</span>
+        <span class="score-detail-grade">8.5 / 10</span>
+        <span>15/01/2027</span>
+        <span>Trình bày rõ ràng</span>
+      </div>
+
+      <div class="score-detail-row">
+        <span class="score-detail-name">BTVN Chương 2: Phép khử Gauss</span>
+        <span class="badge badge-pending">Chưa chấm</span>
+        <span class="score-detail-grade score-detail-grade-muted">Chưa chấm</span>
+        <span>22/01/2027</span>
+        <span>—</span>
+      </div>
+
+      <div class="score-detail-row">
+        <span class="score-detail-name">BTVN Chương 3: Định thức</span>
+        <span class="badge badge-neutral">Chưa nộp</span>
+        <span class="score-detail-grade score-detail-grade-muted">—</span>
+        <span>Hạn: 05/02/2027</span>
+        <span>—</span>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-secondary btn-sm" href="matrix-practice.html#btvn">Mở trang Bài tập về nhà</a>
+        <a class="btn btn-primary btn-sm" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Chi tiết điểm bài kiểm tra -->
+  <div id="modal-exam" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-exam-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-exam-title" class="modal-title">Điểm bài kiểm tra</h2>
+          <p class="modal-subtitle">
+            Danh sách điểm kiểm tra tự luận của sinh viên Nguyễn Minh Anh.
+          </p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+
+      <div class="score-detail-row">
+        <span class="score-detail-name">Kiểm tra giữa kỳ · Chương 1–5</span>
+        <span class="badge badge-completed">Đã chấm</span>
+        <span class="score-detail-grade">9.0 / 10</span>
+        <span>05/02/2027</span>
+        <span>Lập luận chặt chẽ</span>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-secondary btn-sm" href="exam-taking.html">Mở trang Bài kiểm tra</a>
+        <a class="btn btn-primary btn-sm" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Tutor Widget -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Tiến độ học tập · Đang học Chương 02 (75%)</span>
+      </div>
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Gợi mở tư duy</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Bạn còn thiếu 7 phút 30 giây và 25% nội dung Chương 02 để mở khóa Chương 03. Muốn mình ôn nhanh phép khử Gauss không?</p>
+          </div>
+        </div>
+      </div>
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-progress">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-progress" class="ai-composer-input" type="text" placeholder="Hỏi kế hoạch ôn tập tiếp theo..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
