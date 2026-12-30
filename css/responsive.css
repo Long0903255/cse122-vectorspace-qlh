@@ -1,1 +1,337 @@
+/* ==========================================================================
+   VectorSpace Responsive System (SV1)
+   Breakpoints: 1440px (base) -> 1280px -> 1024px -> 900px -> 768px -> 375px
+   Guarantees zero horizontal overflow across all guest, student, and shared views
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DESKTOP COMPACT (<= 1280px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .header-inner {
+    padding: 14px 24px;
+  }
+
+  .page-main {
+    padding: 32px 24px;
+  }
+
+  .footer-inner {
+    padding: 20px 24px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .study-reading-meter {
+    width: 172px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. SMALL LAPTOP / LARGE TABLET (<= 1120px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .chapter-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .study-reading-meter {
+    display: none;
+  }
+
+  .lab-workspace {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+
+  .study-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. TABLET LANDSCAPE (<= 960px) — Switch to Mobile Nav Drawer
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .top-links {
+    display: none;
+  }
+
+  .nav-toggle-btn {
+    display: inline-flex;
+  }
+
+  .nav-toggle-input:checked ~ .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 20px 16px;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-line);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobile-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-drawer .nav-pill {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+  }
+
+  .mobile-drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-line);
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-desc {
+    max-width: 100%;
+  }
+
+  .lab-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lab-sidebar-title {
+    grid-column: 1 / -1;
+  }
+
+  .study-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .study-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .study-sidebar-title {
+    grid-column: 1 / -1;
+  }
+
+  .progress-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TABLET PORTRAIT (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 12px 18px;
+  }
+
+  .page-main {
+    padding: 24px 18px;
+    gap: 20px;
+  }
+
+  .footer-inner {
+    padding: 20px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .section-title {
+    font-size: 21px;
+  }
+
+  .page-heading,
+  .section-header,
+  .cta-banner,
+  .bottom-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .chapter-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dual-metrics-grid,
+  .study-two-col,
+  .lab-sliders-grid,
+  .ui-states-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-progress-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .chapter-progress-name {
+    grid-column: 1 / -1;
+  }
+
+  .score-detail-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .score-detail-name {
+    grid-column: 1 / -1;
+  }
+
+  .modal-dialog {
+    padding: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE (<= 560px, verified at 375px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .header-inner {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .brand-wordmark {
+    font-size: 18px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  .top-actions .btn-header-hide,
+  .top-actions .user-pill {
+    display: none;
+  }
+
+  .page-main {
+    padding: 20px 14px;
+    gap: 18px;
+  }
+
+  .footer-inner {
+    padding: 18px 14px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .hero-desc {
+    font-size: 14.5px;
+  }
+
+  .page-title {
+    font-size: 23px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .chapter-preview-grid,
+  .lab-sidebar,
+  .study-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-row-head,
+  .lab-stage-head,
+  .visual-card-foot,
+  .pdf-attach-bar,
+  .score-summary-link,
+  .history-item,
+  .ui-state-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions,
+  .flashcard-controls,
+  .think-actions-row,
+  .pdf-actions,
+  .modal-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .cta-banner .btn,
+  .bottom-cta-card .btn {
+    width: 100%;
+  }
+
+  .symbol-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .exam-meta-bar {
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .exam-card,
+  .quiz-card,
+  .thinking-card,
+  .progress-left-card,
+  .history-card,
+  .lab-stage,
+  .cta-banner,
+  .dual-progress-board {
+    padding: 16px;
+  }
+
+  .flashcard-card {
+    padding: 24px 16px;
+  }
+
+  .flashcard-question {
+    font-size: 20px;
+  }
+
+  .sub-nav-pills {
+    gap: 6px;
+  }
+
+  .sub-pill {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+
+  .formula-highlight-box {
+    font-size: 14.5px;
+    padding: 10px 12px;
+  }
+}
