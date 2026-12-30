@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học bài Tư duy 7 phần (A–G) — VectorSpace</title>
+  <meta name="description" content="Bài giảng tư duy 7 phần A–G Chương 01 Véc tơ và Ma trận kèm điều kiện mở khóa 20 phút &amp; 100% nội dung, mô hình 2D/3D và AI Tutor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="student" data-page="lesson-view">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Student Header with Reading Meter (Figma 33:106) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng Sinh viên">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill is-active" href="lesson-view.html" aria-current="page">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </nav>
+
+      <div class="top-actions">
+        <div class="study-reading-meter" aria-label="Tiến độ đọc bài giảng hiện tại">
+          <div class="meter-meta">
+            <span class="meter-label">Bài giảng 75%</span>
+            <span class="meter-time">12:30 / 20:00</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill w-75"></div>
+          </div>
+        </div>
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chế độ hiển thị">☀</button>
+        <button class="icon-circle-btn" type="button" aria-label="Thông báo học tập" title="Thông báo">🔔</button>
+        <a class="user-pill" href="my-progress.html">👤 Nguyễn Minh Anh</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động Sinh viên">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Tổng quan</a>
+        <a class="nav-pill is-active" href="lesson-view.html" aria-current="page">Bài giảng</a>
+        <a class="nav-pill" href="matrix-practice.html">Bài tập</a>
+        <a class="nav-pill" href="exam-taking.html">Kiểm tra tự luận</a>
+        <a class="nav-pill" href="flashcards.html">Flashcard ôn nhanh</a>
+        <a class="nav-pill" href="../guest/vector-visual.html">Thực hành 3D</a>
+        <a class="nav-pill" href="my-progress.html">Tiến độ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Study Area (Figma 33:139) -->
+  <main id="main-content" class="page-main">
+    <div class="study-layout">
+      <!-- Left 13-Chapter Sidebar (Figma 33:141) -->
+      <aside class="study-sidebar" aria-label="Mục lục 13 bài giảng" data-hook="lesson-sidebar">
+        <h2 class="study-sidebar-title">13 bài giảng</h2>
+
+        <a class="study-chapter-link is-active" href="lesson-view.html" aria-current="true">
+          <span class="study-chapter-num">01</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Véc tơ và Ma trận</span>
+          </span>
+        </a>
+
+        <a class="study-chapter-link" href="#part-g">
+          <span class="study-chapter-num">02</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Hệ PT tuyến tính &amp; Gauss</span>
+          </span>
+        </a>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">03</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Định thức &amp; Nghịch đảo</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">04</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Không gian véc tơ</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">05</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Độc lập TT &amp; Cơ sở</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">06</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Không gian con &amp; Hạng</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">07</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Ánh xạ tuyến tính</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">08</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Trị riêng &amp; Véc tơ riêng</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">09</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Chéo hóa ma trận</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">10</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Tích vô hướng &amp; Trực giao</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">11</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Phép chiếu vuông góc</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">12</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Dạng toàn phương</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+
+        <div class="study-chapter-link is-locked" aria-disabled="true">
+          <span class="study-chapter-num">13</span>
+          <span class="study-chapter-info">
+            <span class="study-chapter-name">Phân rã SVD &amp; AI</span>
+            <span class="study-chapter-lock">🔒 Chưa mở</span>
+          </span>
+        </div>
+      </aside>
+
+      <!-- Right Main Lesson Content (Figma 33:206) -->
+      <article class="study-content" aria-labelledby="lesson-main-title">
+        <header>
+          <p class="eyebrow">BÀI GIẢNG TƯ DUY · CHƯƠNG 01 / 13</p>
+          <h1 id="lesson-main-title" class="page-title">Véc tơ và Ma trận</h1>
+        </header>
+
+        <!-- Dual Condition Progress Board (Figma 33:209) -->
+        <section class="dual-progress-board" aria-labelledby="dual-board-title" data-hook="dual-progress">
+          <div class="dual-board-head">
+            <h2 id="dual-board-title" class="dual-board-title">Điều kiện hoàn thành chương (20 phút &amp; 100% bài giảng)</h2>
+            <span class="badge badge-pending">● Đang theo dõi</span>
+          </div>
+
+          <div class="dual-metrics-grid">
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-title">A. Thời gian học tối thiểu</span>
+                <span class="badge badge-neutral">Chưa đạt</span>
+              </div>
+              <p class="metric-value">12 phút 30 giây / 20 phút</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill w-62"></div>
+              </div>
+              <p class="metric-note">Còn thiếu 7 phút 30 giây (tính khi tab đang hoạt động).</p>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-title">B. Tiến trình bài giảng</span>
+                <span class="badge badge-neutral">Chưa đạt</span>
+              </div>
+              <p class="metric-value">75% / 100%</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill w-75"></div>
+              </div>
+              <p class="metric-note">Còn thiếu 25% (đã đọc 9/12 phần nội dung bài giảng).</p>
+            </div>
+          </div>
+
+          <div class="alert-banner alert-banner-warning" role="status">
+            Chưa đủ điều kiện mở khóa chương tiếp theo (AND). Chương 02 đang khóa.
+          </div>
+        </section>
+
+        <!-- Thinking Flow Anchor Bar A-G (Figma 33:235) -->
+        <nav class="thinking-flow-nav" aria-label="Tiến trình bài giảng 7 phần A đến G">
+          <a class="flow-pill is-active" href="#part-a">A. Khởi động</a>
+          <a class="flow-pill" href="#part-b">B. Tư duy</a>
+          <a class="flow-pill" href="#part-c">C. Kiến thức gốc</a>
+          <a class="flow-pill" href="#part-d">D. Ví dụ khám phá</a>
+          <a class="flow-pill" href="#part-e">E. Thực tế &amp; 2D/3D</a>
+          <a class="flow-pill" href="#part-f">F. Kiểm tra 5 mức</a>
+          <a class="flow-pill" href="#part-g">G. Tổng kết</a>
+        </nav>
+
+        <!-- PART A: Think First (Figma 33:250) -->
+        <section id="part-a" class="thinking-card thinking-card-tint" aria-labelledby="part-a-title">
+          <span class="badge badge-soft">PHẦN A · KHỞI ĐỘNG TƯ DUY (THINK FIRST)</span>
+          <h2 id="part-a-title" class="thinking-card-title">Suy nghĩ trước khi xem định nghĩa</h2>
+          <blockquote class="prompt-quote-box">
+            “Bạn đang đứng tại điểm A và muốn đi đến điểm B. Nếu một người nói bạn cần di chuyển đúng 5 mét, thông tin đó đã đủ để xác định chính xác vị trí bạn sẽ đến chưa?”
+          </blockquote>
+          <label class="sr-only" for="think-first-answer">Nhập suy nghĩ ban đầu của bạn</label>
+          <textarea
+            id="think-first-answer"
+            class="form-textarea"
+            placeholder="Theo em, chỉ biết 5m là chưa đủ vì có thể đi theo nhiều hướng khác nhau quanh điểm A..."
+          >Theo em, chỉ biết 5m là chưa đủ vì có thể đi theo nhiều hướng khác nhau quanh điểm A...</textarea>
+          <div class="think-actions-row">
+            <button class="btn btn-secondary btn-sm" type="button">Gợi ý</button>
+            <button class="btn btn-primary btn-sm" type="button">Tôi đã có câu trả lời</button>
+            <button class="btn btn-secondary btn-sm" type="button">Khám phá lời giải</button>
+            <label class="btn-text-link" for="ai-chat-toggle">🤖 Hỏi AI gợi mở →</label>
+          </div>
+          <div class="discovery-box">
+            <p class="discovery-title">Khám phá bản chất · Giải thích trực quan</p>
+            <p>
+              Chỉ biết độ lớn (5m) là chưa đủ — ta cần thêm hướng dịch chuyển. Gắn hệ trục tọa độ ta thu được bộ số (3, 4) hay (x, y, z) — khai sinh khái niệm vectơ.
+            </p>
+          </div>
+        </section>
+
+        <!-- PART B: Thinking Process (Figma 33:269) -->
+        <section id="part-b" class="thinking-card" aria-labelledby="part-b-title">
+          <span class="badge badge-soft">PHẦN B · HỌC CÁCH SUY NGHĨ (THINKING PROCESS)</span>
+          <h2 id="part-b-title" class="thinking-card-title">Cách tiếp cận vấn đề trước khi dùng công thức (6 bước tư duy)</h2>
+
+          <div class="step-row">
+            <span class="step-num-badge">1</span>
+            <div class="step-copy">
+              <h3 class="step-heading">1. Xác định vấn đề</h3>
+              <p class="step-desc">Một con số vô hướng (5m) chỉ mô tả độ lớn, không phân biệt hướng đi.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <span class="step-num-badge">4</span>
+            <div class="step-copy">
+              <h3 class="step-heading">4. Tìm mối liên hệ</h3>
+              <p class="step-desc">Tách độ dịch chuyển theo trục Ox, Oy, Oz giúp cộng gộp từng tọa độ.</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <span class="step-num-badge">5</span>
+            <div class="step-copy">
+              <h3 class="step-heading">5. Hình thành đối tượng toán học</h3>
+              <p class="step-desc">Định nghĩa vectơ u = (u₁,…,uₙ) và gom nhiều vectơ thành ma trận Aₘₓₙ.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PART C: Core Knowledge (Figma 33:291) -->
+        <section id="part-c" class="thinking-card" aria-labelledby="part-c-title">
+          <span class="badge badge-soft">PHẦN C · KIẾN THỨC TRỌNG TÂM (CORE KNOWLEDGE)</span>
+          <h2 id="part-c-title" class="thinking-card-title">Định nghĩa chính xác, công thức KaTeX &amp; ý nghĩa từng ký hiệu</h2>
+          <div class="formula-highlight-box" aria-label="Công thức tích vô hướng">
+            u · v &nbsp;=&nbsp; ∑ (i=1 → n) uᵢ vᵢ &nbsp;=&nbsp; ‖u‖ ‖v‖ cos θ
+          </div>
+          <div class="symbol-row">
+            <span class="symbol-term">uᵢ, vᵢ</span>
+            <span>Tọa độ thứ i của hai vectơ trong ℝⁿ</span>
+          </div>
+          <div class="symbol-row">
+            <span class="symbol-term">‖u‖ = √(Σ uᵢ²)</span>
+            <span>Độ dài Euclid (chuẩn bậc 2) của vectơ u</span>
+          </div>
+          <div class="symbol-row">
+            <span class="symbol-term">θ ∈ [0, π]</span>
+            <span>Góc tạo bởi hai vectơ khi đặt chung gốc O</span>
+          </div>
+        </section>
+
+        <!-- PART D: Guided Examples (Figma 33:306) -->
+        <section id="part-d" class="thinking-card" aria-labelledby="part-d-title">
+          <span class="badge badge-mint">PHẦN D · KHÁM PHÁ VÍ DỤ (GUIDED EXAMPLES)</span>
+          <h2 id="part-d-title" class="thinking-card-title">Ví dụ 1: Góc và độ tương đồng giữa u = (1, 2, −1) và v = (2, 0, 2)</h2>
+          <div class="guided-step-box">
+            <p class="guided-step-title">BƯỚC 2: u · v = 1·2 + 2·0 + (−1)·2 = 0 ⇒ θ = 90° (u ⊥ v)</p>
+            <p class="guided-step-why">
+              Tại sao làm bước này? Tính u·v trước giúp phát hiện ngay góc vuông mà không cần bấm arccos.
+            </p>
+          </div>
+        </section>
+
+        <!-- PART E: Real World & 2D/3D (Figma 33:313) -->
+        <section id="part-e" class="thinking-card" aria-labelledby="part-e-title">
+          <span class="badge badge-mint">PHẦN E · LIÊN HỆ THỰC TẾ (AI/ML) &amp; MÔ HÌNH 2D/3D</span>
+          <h2 id="part-e-title" class="thinking-card-title">Cosine Similarity trong Embedding AI &amp; Mô hình hình bình hành 2D</h2>
+          <div class="visual-plot-frame">
+            <img
+              src="../../assets/images/lesson-vector-2d3d.svg"
+              alt="Biểu đồ trực quan 2D mô tả quy tắc hình bình hành và độ tương đồng góc giữa hai vectơ"
+              width="886"
+              height="230"
+            />
+          </div>
+        </section>
+
+        <!-- PART F & PART G Side-by-side (Figma 33:341) -->
+        <div class="study-two-col">
+          <section id="part-f" class="thinking-card" aria-labelledby="part-f-title">
+            <span class="badge badge-soft">PHẦN F · TỰ KIỂM TRA TƯ DUY (5 MỨC)</span>
+            <h2 id="part-f-title" class="step-heading">Mức 5 · Nếu AB = O với A ≠ O, có suy ra B = O?</h2>
+            <div class="quiz-explain">
+              B. Không! Hai ma trận khác 0 vẫn có thể nhân nhau ra O.
+            </div>
+          </section>
+
+          <section id="part-g" class="thinking-card" aria-labelledby="part-g-title">
+            <span class="badge badge-soft">PHẦN G · TỔNG KẾT &amp; MẠCH KIẾN THỨC</span>
+            <h2 id="part-g-title" class="sr-only">Mạch liên kết kiến thức Chương 01</h2>
+            <div class="knowledge-chain" aria-label="Chuỗi khái niệm">
+              <span class="chain-chip">Độ dịch chuyển</span>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <span class="chain-chip">Vectơ ℝⁿ</span>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <span class="chain-chip">Tích vô hướng</span>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <span class="chain-chip">Ma trận AB</span>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <span class="chain-chip">Hệ Ax=b</span>
+            </div>
+            <p class="chain-next-link">
+              Liên hệ Chương 2: Biết A và b, làm sao tìm lại đầu vào x trong Ax = b?
+            </p>
+          </section>
+        </div>
+
+        <!-- Bottom Exercises CTA Card (Figma 33:367) -->
+        <section class="bottom-cta-card" aria-labelledby="bottom-ex-title">
+          <div>
+            <p class="eyebrow">BÀI TẬP VẬN DỤNG CUỐI BÀI</p>
+            <h2 id="bottom-ex-title" class="score-summary-title">10 câu hỏi trắc nghiệm chương 1 · Cao nhất: 8/10 (80%)</h2>
+          </div>
+          <a class="btn btn-primary" href="matrix-practice.html">Làm 10 bài tập vận dụng →</a>
+        </section>
+
+        <!-- UI States Contract Hook -->
+        <details class="ui-states-panel" id="lesson-states-preview">
+          <summary class="ui-states-summary">
+            <span>Trạng thái bài giảng (Loading / Empty / Success / Error / Completed / Disabled)</span>
+            <span class="badge badge-neutral">Mốc 3 Hook</span>
+          </summary>
+          <div class="ui-states-grid">
+            <div class="ui-state-box" data-state="loading" role="status">
+              <div class="ui-state-body">
+                <span class="spinner" aria-hidden="true"></span>
+                <div class="ui-state-text">
+                  <p class="ui-state-title">Đang đồng bộ tiến độ đọc bài...</p>
+                  <p class="ui-state-desc">Ghi nhận thời gian học thực tế cho Chương 01.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ui-state-box" data-state="empty">
+              <div class="ui-state-body">
+                <div class="ui-state-text">
+                  <p class="ui-state-title">Chưa có ghi chú cá nhân</p>
+                  <p class="ui-state-desc">Nhập câu trả lời Phần A để lưu ghi chú tư duy.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ui-state-box" data-state="completed">
+              <div class="ui-state-body">
+                <div class="ui-state-text">
+                  <p class="ui-state-title">✓ Đủ điều kiện mở khóa Chương 02</p>
+                  <p class="ui-state-desc">Trạng thái Completed khi đạt 20:00 và 100% nội dung.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ui-state-box" data-state="error" role="alert">
+              <div class="ui-state-body">
+                <div class="ui-state-text">
+                  <p class="ui-state-title">Không lưu được mốc thời gian học</p>
+                  <p class="ui-state-desc">Kết nối gián đoạn, hệ thống sẽ thử đồng bộ lại.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Tutor Widget (Exact Figma 33:396 context) -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Chương 01 · Véc tơ và Ma trận · Phần C</span>
+      </div>
+
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+
+      <div class="ai-messages">
+        <div class="ai-msg-user-wrap">
+          <div class="ai-msg-user">
+            Em chưa hiểu tại sao tích vô hướng u·v = 0 lại suy ra hai vectơ vuông góc?
+          </div>
+        </div>
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Gợi mở tư duy</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Câu hỏi rất hay! Nhìn lại công thức Phần C:</p>
+            <p class="ai-formula-line">u · v = ‖u‖ · ‖v‖ · cos θ</p>
+            <p>Nếu u ≠ 0 và v ≠ 0 thì ‖u‖, ‖v‖ &gt; 0. Khi tích bằng 0, bạn suy ra điều gì về cos θ?</p>
+            <details class="ai-rag-box" open>
+              <summary class="ai-rag-summary">▾ Nguồn tham chiếu (2)</summary>
+              <ul class="ai-rag-list">
+                <li>• Chương 01: Véc tơ và Ma trận · Phần C (Giáo trình gốc)</li>
+                <li>• Chương 01 · Ví dụ 1: Góc và độ tương đồng (Tư duy)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-quick-prompts">
+        <button class="ai-prompt-chip" type="button">Tại sao cần học?</button>
+        <button class="ai-prompt-chip" type="button">Trực giác công thức</button>
+        <button class="ai-prompt-chip" type="button">Liên hệ AI / ML</button>
+        <button class="ai-prompt-chip" type="button">Tạo bài tự luyện</button>
+      </div>
+
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-lesson">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-lesson" class="ai-composer-input" type="text" placeholder="Đặt câu hỏi về bài học hiện tại (Enter để gửi)..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
