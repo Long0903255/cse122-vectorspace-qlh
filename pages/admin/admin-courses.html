@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nội dung học tập &amp; Bộ học liệu – VectorSpace</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body class="admin-page" data-admin-page="courses">
+  <a class="admin-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <!-- Top Navigation Bar (Figma 1:1) -->
+  <header class="admin-header">
+    <div class="admin-topbar">
+      <a class="vs-brand" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="vs-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </span>
+        <span>Vector<span class="vs-brand-accent">Space</span></span>
+      </a>
+
+      <nav class="admin-nav-rail" aria-label="Điều hướng Quản trị viên">
+        <a class="admin-nav-link" data-nav-key="tong-quan" href="admin-dashboard.html">Tổng quan</a>
+        <a class="admin-nav-link" data-nav-key="tai-khoan" href="admin-users.html">Tài khoản</a>
+        <a class="admin-nav-link" data-nav-key="lop-hoc" href="admin-users.html?muc=lop-hoc">Lớp học</a>
+        <a class="admin-nav-link" data-nav-key="phan-quyen" href="admin-users.html?muc=phan-quyen">Phân quyền</a>
+        <a class="admin-nav-link is-active" data-nav-key="noi-dung" href="admin-courses.html">Nội dung</a>
+        <a class="admin-nav-link" data-nav-key="he-thong" href="admin-dashboard.html?muc=he-thong">Hệ thống</a>
+      </nav>
+
+      <div class="admin-topbar-actions">
+        <button type="button" class="admin-icon-btn" id="themeToggleBtn" aria-label="Chuyển đổi giao diện sáng tối" title="Đổi giao diện Sáng / Tối">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a class="admin-icon-btn" href="admin-dashboard.html#notificationsArea" aria-label="Xem khu vực thông báo quản trị" title="Thông báo quản trị">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="admin-notif-dot" aria-hidden="true"></span>
+        </a>
+
+        <span class="admin-role-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Quản trị viên</span>
+        </span>
+
+        <button type="button" class="admin-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="admin-mobile-nav" id="mobileNavDrawer" aria-label="Điều hướng di động">
+      <div class="admin-mobile-nav-list">
+        <a class="admin-nav-link" data-nav-key="tong-quan" href="admin-dashboard.html">Tổng quan</a>
+        <a class="admin-nav-link" data-nav-key="tai-khoan" href="admin-users.html">Tài khoản</a>
+        <a class="admin-nav-link" data-nav-key="lop-hoc" href="admin-users.html?muc=lop-hoc">Lớp học</a>
+        <a class="admin-nav-link" data-nav-key="phan-quyen" href="admin-users.html?muc=phan-quyen">Phân quyền</a>
+        <a class="admin-nav-link is-active" data-nav-key="noi-dung" href="admin-courses.html">Nội dung</a>
+        <a class="admin-nav-link" data-nav-key="he-thong" href="admin-dashboard.html?muc=he-thong">Hệ thống</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-main" id="main-content">
+    <section id="view-noi-dung" data-section-key="noi-dung" aria-labelledby="coursesHeading">
+      <div class="admin-page-head">
+        <div>
+          <p class="admin-eyebrow">QUẢN TRỊ NỘI DUNG</p>
+          <h1 class="admin-page-title" id="coursesHeading">Nội dung học tập &amp; Bộ học liệu</h1>
+          <p class="admin-page-subtitle">Theo dõi tổng quan 13 bài giảng, 130 bài tập trắc nghiệm, cấu trúc bộ học liệu và 24 mô hình 3D.</p>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="vs-btn vs-btn-primary" id="openCreateCourseBtn">+ Tạo khóa học</button>
+        </div>
+      </div>
+
+      <!-- Role Separation Notice Box (Figma Frame 19a) -->
+      <div class="admin-banner admin-banner--info" role="note">
+        <div>
+          <strong>Phân tách quyền hạn:</strong> Quản trị viên chỉ theo dõi thống kê tổng quan, quản lý cấu trúc bộ học liệu và mô phỏng 3D. Quyền soạn/sửa bài giảng, sửa/xóa bài tập và chấm điểm thuộc độc quyền của Giảng viên.
+        </div>
+      </div>
+
+      <!-- 2 Primary Content Cards (Figma Frame 19a) -->
+      <div class="admin-content-grid">
+        <article class="admin-feature-card">
+          <h2>Lộ trình &amp; Bộ học liệu</h2>
+          <p>Xem danh sách 13 bài giảng công khai hoặc sắp xếp thứ tự cấu trúc bộ học liệu.</p>
+          <button type="button" class="vs-btn vs-btn-primary" id="scrollToCatalogBtn">Quản lý bộ học liệu</button>
+        </article>
+
+        <article class="admin-feature-card">
+          <h2>Mô phỏng 3D &amp; Học liệu</h2>
+          <p>Theo dõi trạng thái 24 mô hình Oxyz và tổng quan bài tập hệ thống (chỉ đọc).</p>
+          <a class="vs-btn vs-btn-primary" href="../guest/vector-visual.html">Xem mô phỏng 3D</a>
+        </article>
+      </div>
+
+      <!-- Courses & Curriculum Structure Table -->
+      <section class="admin-card" id="courseCatalogSection" aria-labelledby="catalogTableHeading">
+        <div class="admin-card-head">
+          <h2 class="admin-card-title" id="catalogTableHeading">Danh sách Khóa học &amp; Cấu trúc bộ học liệu</h2>
+          <span class="admin-result-count" id="coursesCountText">Hiển thị 4 khóa học / bộ học liệu</span>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap">
+            <svg class="admin-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input type="search" class="admin-input" id="courseSearchInput" placeholder="Tìm mã khóa, tên khóa học, giảng viên phụ trách..." aria-label="Tìm kiếm khóa học" />
+          </div>
+
+          <select class="admin-select" id="courseOwnerFilter" aria-label="Lọc theo người phụ trách">
+            <option value="all">Tất cả người phụ trách</option>
+            <option value="TS. Trần Quang Huy">TS. Trần Quang Huy</option>
+            <option value="ThS. Nguyễn Lan Hương">ThS. Nguyễn Lan Hương</option>
+          </select>
+
+          <select class="admin-select" id="courseStatusFilter" aria-label="Lọc theo trạng thái khóa học">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="Đang mở">Đang mở</option>
+            <option value="Bản nháp">Bản nháp</option>
+            <option value="Tạm ẩn">Tạm ẩn</option>
+          </select>
+        </div>
+
+        <div class="admin-state-box" id="coursesStateBox" data-state="success" hidden role="status" aria-live="polite"></div>
+
+        <div class="admin-table-scroll" id="coursesTableWrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Mã khóa</th>
+                <th scope="col">Thông tin khóa học</th>
+                <th scope="col">Người phụ trách</th>
+                <th scope="col">Cấu trúc chương &amp; 3D</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTableBody">
+              <tr data-code="VS-LA01" data-title="Đại số tuyến tính nền tảng (Véc tơ & Ma trận)" data-owner="TS. Trần Quang Huy" data-chapters="Chương 01–04 · 4 bài · 8 mô hình 3D" data-status="Đang mở">
+                <td>VS-LA01</td>
+                <td>Đại số tuyến tính nền tảng (Véc tơ &amp; Ma trận)</td>
+                <td>TS. Trần Quang Huy</td>
+                <td>Chương 01–04 · 4 bài · 8 mô hình 3D</td>
+                <td><span class="vs-badge vs-badge--mint">Đang mở</span></td>
+                <td>
+                  <div class="admin-cell-actions">
+                    <button type="button" class="vs-btn vs-btn-secondary vs-btn-sm" data-edit-course>Chỉnh sửa</button>
+                    <a class="vs-btn vs-btn-secondary vs-btn-sm" href="../guest/courses.html">Xem công khai</a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-code="VS-LA02" data-title="Hệ phương trình tuyến tính & Phép khử Gauss" data-owner="TS. Trần Quang Huy" data-chapters="Chương 05–07 · 3 bài · 5 mô hình 3D" data-status="Đang mở">
+                <td>VS-LA02</td>
+                <td>Hệ phương trình tuyến tính &amp; Phép khử Gauss</td>
+                <td>TS. Trần Quang Huy</td>
+                <td>Chương 05–07 · 3 bài · 5 mô hình 3D</td>
+                <td><span class="vs-badge vs-badge--mint">Đang mở</span></td>
+                <td>
+                  <div class="admin-cell-actions">
+                    <button type="button" class="vs-btn vs-btn-secondary vs-btn-sm" data-edit-course>Chỉnh sửa</button>
+                    <a class="vs-btn vs-btn-secondary vs-btn-sm" href="../guest/courses.html">Xem công khai</a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-code="VS-LA03" data-title="Không gian véc tơ, Cơ sở & Ánh xạ tuyến tính" data-owner="ThS. Nguyễn Lan Hương" data-chapters="Chương 08–10 · 3 bài · 7 mô hình 3D" data-status="Đang mở">
+                <td>VS-LA03</td>
+                <td>Không gian véc tơ, Cơ sở &amp; Ánh xạ tuyến tính</td>
+                <td>ThS. Nguyễn Lan Hương</td>
+                <td>Chương 08–10 · 3 bài · 7 mô hình 3D</td>
+                <td><span class="vs-badge vs-badge--mint">Đang mở</span></td>
+                <td>
+                  <div class="admin-cell-actions">
+                    <button type="button" class="vs-btn vs-btn-secondary vs-btn-sm" data-edit-course>Chỉnh sửa</button>
+                    <a class="vs-btn vs-btn-secondary vs-btn-sm" href="../guest/courses.html">Xem công khai</a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-code="VS-LA04" data-title="Giá trị riêng, Chéo hóa & Ứng dụng AI/ML" data-owner="ThS. Nguyễn Lan Hương" data-chapters="Chương 11–13 · 3 bài · 4 mô hình 3D" data-status="Bản nháp">
+                <td>VS-LA04</td>
+                <td>Giá trị riêng, Chéo hóa &amp; Ứng dụng AI/ML</td>
+                <td>ThS. Nguyễn Lan Hương</td>
+                <td>Chương 11–13 · 3 bài · 4 mô hình 3D</td>
+                <td><span class="vs-badge vs-badge--orange">Bản nháp</span></td>
+                <td>
+                  <div class="admin-cell-actions">
+                    <button type="button" class="vs-btn vs-btn-secondary vs-btn-sm" data-edit-course>Chỉnh sửa</button>
+                    <a class="vs-btn vs-btn-secondary vs-btn-sm" href="../guest/courses.html">Xem công khai</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-state-bar" aria-label="Kiểm thử trạng thái dữ liệu Mốc 2">
+          <span>Trạng thái dữ liệu (QA):</span>
+          <button type="button" class="admin-state-chip is-active" data-preview-state="normal" data-target="courses">Mặc định</button>
+          <button type="button" class="admin-state-chip" data-preview-state="loading" data-target="courses">Đang tải</button>
+          <button type="button" class="admin-state-chip" data-preview-state="empty" data-target="courses">Rỗng</button>
+          <button type="button" class="admin-state-chip" data-preview-state="error" data-target="courses">Lỗi</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal: Create / Edit Course -->
+  <div class="admin-modal-backdrop" id="courseModal" hidden role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="admin-modal">
+      <div class="admin-modal-head">
+        <h2 class="admin-modal-title" id="courseModalTitle">Tạo khóa học / Bộ học liệu mới</h2>
+        <button type="button" class="admin-icon-btn" data-close-modal aria-label="Đóng hộp thoại">✕</button>
+      </div>
+
+      <div class="admin-state-box" id="courseModalFeedback" data-state="error" hidden role="alert"></div>
+
+      <form id="courseForm" novalidate>
+        <div class="admin-form-grid-2">
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="courseCodeInput">Mã học phần *</label>
+            <input type="text" class="admin-input" id="courseCodeInput" placeholder="VD: VS-LA05" required />
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label" for="courseStatusInput">Trạng thái</label>
+            <select class="admin-select" id="courseStatusInput">
+              <option value="Đang mở">Đang mở</option>
+              <option value="Bản nháp">Bản nháp</option>
+              <option value="Tạm ẩn">Tạm ẩn</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-form-label" for="courseNameInput">Tên khóa học / Bộ học liệu *</label>
+          <input type="text" class="admin-input" id="courseNameInput" placeholder="VD: Phân rã giá trị suy biến (SVD)" required />
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-form-label" for="courseOwnerInput">Người phụ trách *</label>
+          <input type="text" class="admin-input" id="courseOwnerInput" placeholder="VD: TS. Trần Quang Huy" required />
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-form-label" for="courseChaptersInput">Sắp xếp chương &amp; mô hình 3D</label>
+          <input type="text" class="admin-input" id="courseChaptersInput" placeholder="VD: Chương 14 · 2 bài · 3 mô hình 3D" />
+        </div>
+
+        <div class="admin-modal-actions">
+          <button type="button" class="vs-btn vs-btn-secondary" data-close-modal>Hủy</button>
+          <button type="submit" class="vs-btn vs-btn-primary">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer (Figma 1:1) -->
+  <footer class="admin-footer">
+    <div class="admin-footer-inner">
+      <a class="vs-brand" href="../../index.html">
+        <span class="vs-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </span>
+        <span>Vector<span class="vs-brand-accent">Space</span></span>
+      </a>
+
+      <p class="admin-footer-caption">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+
+      <div class="admin-footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Mini-Chat -->
+  <div class="ai-fab-wrap">
+    <span class="ai-fab-pill">AI Tutor · Kéo để di chuyển</span>
+    <button type="button" class="ai-fab-btn" id="aiChatToggleBtn" aria-expanded="false" aria-controls="aiChatPanel" aria-label="Mở VectorSpace AI Tutor">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="8" width="16" height="11" rx="3" />
+        <path d="M12 4v4" />
+        <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+        <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+        <path d="M2 13h2M20 13h2" />
+      </svg>
+    </button>
+  </div>
+
+  <aside class="ai-chat-panel" id="aiChatPanel" hidden aria-label="VectorSpace AI Tutor">
+    <div class="ai-chat-head">
+      <div class="ai-chat-brand">
+        <span class="ai-chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="3" />
+            <path d="M12 4v4" />
+            <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+            <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <p class="ai-chat-title">VectorSpace AI Tutor</p>
+          <p class="ai-chat-status">● Dữ liệu hỏi đáp mẫu · Xem trước Mốc 2</p>
+        </div>
+      </div>
+      <button type="button" class="admin-icon-btn" id="aiChatCloseBtn" aria-label="Đóng khung AI Tutor">✕</button>
+    </div>
+    <div class="ai-chat-context">
+      Ngữ cảnh: <strong>Quản trị viên · Nội dung &amp; Bộ học liệu</strong>
+    </div>
+    <div class="ai-chat-modes" role="tablist" aria-label="Chế độ trả lời AI">
+      <button type="button" class="ai-mode-pill is-active" data-ai-mode="Gợi mở tư duy">Gợi mở tư duy</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Hỏi đáp">Hỏi đáp</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Dễ hiểu">Dễ hiểu</button>
+      <button type="button" class="ai-mode-pill" data-ai-mode="Luyện tập">Luyện tập</button>
+    </div>
+    <div class="ai-chat-body" id="aiChatMessages">
+      <div class="ai-msg-bot">
+        Chào Quản trị viên! Bạn có thể quản lý cấu trúc 13 chương học liệu, người phụ trách và theo dõi 24 mô hình 3D tại đây.
+      </div>
+    </div>
+    <div class="ai-chat-quick">
+      <button type="button" class="ai-quick-btn" data-ai-prompt="Admin có được sửa đề bài tập PDF không?">Quyền sửa bài tập?</button>
+      <button type="button" class="ai-quick-btn" data-ai-prompt="Cấu trúc 13 bài giảng Đại số tuyến tính?">Tổng quan 13 bài</button>
+    </div>
+    <form class="ai-chat-form" id="aiChatForm">
+      <input type="text" class="admin-input" id="aiChatInput" placeholder="Đặt câu hỏi về trang hiện tại (Enter để gửi)..." aria-label="Nhập câu hỏi cho AI Tutor" />
+      <button type="submit" class="vs-btn vs-btn-primary vs-btn-sm">Gửi</button>
+    </form>
+  </aside>
+
+  <script src="admin-ui.js" defer></script>
+</body>
+</html>
