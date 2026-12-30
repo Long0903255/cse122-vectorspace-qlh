@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Lab 3D Đại số tuyến tính — VectorSpace</title>
+  <meta name="description" content="Gallery Vector và Phòng Lab Thực hành 3D Oxyz với 24 mô hình tương tác trực quan về vectơ, hình học không gian và biến đổi tuyến tính." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/ai-chat.css" />
+</head>
+<body data-role="guest" data-page="vector-visual">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Shared Guest Header (Figma 32:420) -->
+  <header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+    <div class="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+
+      <nav class="top-links" aria-label="Điều hướng chính">
+        <a class="nav-pill" href="../../index.html">Trang chủ</a>
+        <a class="nav-pill" href="courses.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="vector-visual.html" aria-current="page">Thực hành 3D</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-circle-btn" type="button" aria-label="Chuyển chế độ giao diện sáng/tối" title="Chế độ hiển thị">☀</button>
+        <a class="btn btn-secondary btn-sm btn-header-hide" href="#auth-modal">Đăng nhập</a>
+        <a class="btn btn-primary btn-sm btn-header-hide" href="#register-modal">Đăng ký</a>
+        <label class="nav-toggle-btn" for="nav-toggle" aria-label="Mở menu điều hướng">☰</label>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" aria-label="Điều hướng di động">
+      <div class="mobile-drawer-links">
+        <a class="nav-pill" href="../../index.html">Trang chủ</a>
+        <a class="nav-pill" href="courses.html">Bài giảng</a>
+        <a class="nav-pill is-active" href="vector-visual.html" aria-current="page">Thực hành 3D</a>
+        <a class="nav-pill" href="../student/lesson-view.html">Không gian Sinh viên</a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <a class="btn btn-secondary btn-sm" href="#auth-modal">Đăng nhập</a>
+        <a class="btn btn-primary btn-sm" href="#register-modal">Đăng ký</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content (Figma 32:443) -->
+  <main id="main-content" class="page-main">
+    <section class="page-heading" aria-labelledby="lab-title">
+      <div class="page-heading-copy">
+        <p class="eyebrow">THỰC HÀNH KHÔNG GIAN 3D</p>
+        <h1 id="lab-title" class="page-title">Phòng Lab 3D Đại số tuyến tính</h1>
+        <p class="page-subtitle">
+          24 mô hình không gian Oxyz tương tác theo 4 nhóm: Vectơ không gian, Hình học không gian, Biến đổi tuyến tính và Các trường hợp khó.
+        </p>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar (Figma 32:449) -->
+    <section class="filter-bar" aria-label="Bộ lọc nhóm mô hình 3D" data-hook="lab-filters">
+      <button class="btn btn-primary btn-sm" type="button" aria-pressed="true">Tất cả (24)</button>
+      <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Vectơ không gian (6)</button>
+      <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Hình học không gian (6)</button>
+      <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Biến đổi tuyến tính (6)</button>
+      <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Trường hợp khó (6)</button>
+    </section>
+
+    <!-- 2-Column Lab Workspace (Figma 32:460) -->
+    <section class="lab-workspace" aria-label="Không gian mô phỏng 3D Oxyz">
+      <!-- Left Model List -->
+      <aside class="lab-sidebar" aria-label="Danh sách 24 mô hình Oxyz" data-hook="lab-model-list">
+        <h2 class="lab-sidebar-title">Danh sách 24 mô hình Oxyz</h2>
+
+        <button class="lab-model-item is-active" type="button" aria-current="true">
+          <span class="lab-model-name">Vectơ đơn &amp; đường chiếu</span>
+          <span class="lab-model-sub">Biểu diễn u=(x,y,z) trong Oxyz</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Cộng 2 vectơ hình bình hành</span>
+          <span class="lab-model-sub">u + v và quy tắc đường chéo</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Tích vô hướng &amp; góc 3D</span>
+          <span class="lab-model-sub">Đo cos θ và điều kiện vuông góc</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Tích có hướng u × v</span>
+          <span class="lab-model-sub">Vectơ pháp tuyến &amp; diện tích</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Mặt phẳng sinh Span{u,v}</span>
+          <span class="lab-model-sub">Không gian con 2 chiều qua O</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Biến đổi tuyến tính khối lập phương</span>
+          <span class="lab-model-sub">Khối đơn vị dưới tác động A</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Trị riêng &amp; phương bất biến</span>
+          <span class="lab-model-sub">Av = λv giữ nguyên phương</span>
+        </button>
+
+        <button class="lab-model-item" type="button">
+          <span class="lab-model-name">Phép chiếu vuông góc lên mp</span>
+          <span class="lab-model-sub">Thành phần song song &amp; vuông góc</span>
+        </button>
+      </aside>
+
+      <!-- Right Interactive Stage (Figma 32:487) -->
+      <article class="lab-stage" aria-labelledby="lab-stage-heading">
+        <div class="lab-stage-head">
+          <div>
+            <span class="badge badge-soft">Nhóm 1 · Vectơ không gian Oxyz</span>
+            <h2 id="lab-stage-heading" class="lab-stage-title">Biểu diễn vectơ u = (3, 2, 2.5) và các đường chiếu tọa độ</h2>
+          </div>
+          <div class="lab-stage-controls">
+            <button class="btn btn-secondary btn-sm" type="button" aria-label="Phóng to">+</button>
+            <button class="btn btn-secondary btn-sm" type="button" aria-label="Thu nhỏ">−</button>
+            <button class="btn btn-secondary btn-sm" type="button">Đặt lại góc nhìn</button>
+          </div>
+        </div>
+
+        <div class="visual-plot-frame" data-hook="lab-canvas-stage">
+          <img
+            src="../../assets/images/vector-lab-3d.svg"
+            alt="Mô hình 3D vectơ u = (3, 2, 2.5) cùng lưới Oxy và các đường chiếu tọa độ nét đứt"
+            width="814"
+            height="380"
+          />
+        </div>
+
+        <!-- Layer Toggle Chips (Figma 32:519) -->
+        <div class="lab-checkbox-row" role="group" aria-label="Tùy chọn lớp hiển thị 3D">
+          <label class="lab-check-chip">
+            <input type="checkbox" checked />
+            <span>Hiện lưới Oxy</span>
+          </label>
+          <label class="lab-check-chip">
+            <input type="checkbox" checked />
+            <span>Hiện đường chiếu nét đứt</span>
+          </label>
+          <label class="lab-check-chip">
+            <input type="checkbox" checked />
+            <span>Hiện nhãn tọa độ</span>
+          </label>
+          <label class="lab-check-chip">
+            <input type="checkbox" />
+            <span>Khung gốc</span>
+          </label>
+        </div>
+
+        <!-- Coordinate Sliders (Figma 32:528) -->
+        <div class="lab-sliders-grid" role="group" aria-label="Thanh trượt tọa độ x, y, z">
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="coord-x">Tọa độ x</label>
+              <output class="slider-value" for="coord-x">3.0</output>
+            </div>
+            <input id="coord-x" class="range-input" type="range" min="-5" max="5" step="0.5" value="3.0" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="coord-y">Tọa độ y</label>
+              <output class="slider-value" for="coord-y">2.0</output>
+            </div>
+            <input id="coord-y" class="range-input" type="range" min="-5" max="5" step="0.5" value="2.0" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-head">
+              <label class="slider-label" for="coord-z">Tọa độ z</label>
+              <output class="slider-value" for="coord-z">2.5</output>
+            </div>
+            <input id="coord-z" class="range-input" type="range" min="-5" max="5" step="0.5" value="2.5" />
+          </div>
+        </div>
+
+        <!-- Formula Readout Bar (Figma 32:547) -->
+        <div class="formula-readout" data-hook="lab-formula-output">
+          u = (3.0, 2.0, 2.5) &nbsp;·&nbsp; ||u|| = √(9 + 4 + 6.25) = 4.39 &nbsp;·&nbsp; Hình chiếu Oxy: (3.0, 2.0, 0)
+        </div>
+      </article>
+    </section>
+
+    <!-- UI States Contract Hook -->
+    <details class="ui-states-panel" id="lab-states-preview">
+      <summary class="ui-states-summary">
+        <span>Trạng thái phòng Lab 3D (Loading / Empty / Success / Error — sẵn sàng Mốc 3)</span>
+        <span class="badge badge-neutral">4 trạng thái UI</span>
+      </summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="loading" role="status">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đang khởi tạo hệ trục Oxyz...</p>
+              <p class="ui-state-desc">Đang nạp cấu hình 24 mô hình từ module mô phỏng.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="empty">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Không có mô hình nào khớp bộ lọc</p>
+              <p class="ui-state-desc">Chọn “Tất cả (24)” để hiển thị toàn bộ danh sách.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Đã nạp mô hình Vectơ đơn &amp; đường chiếu</p>
+              <p class="ui-state-desc">Sẵn sàng điều chỉnh tọa độ (x, y, z) trực tiếp.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error" role="alert">
+          <div class="ui-state-body">
+            <div class="ui-state-text">
+              <p class="ui-state-title">Không thể dựng khung hình 3D</p>
+              <p class="ui-state-desc">Hiển thị ảnh minh họa SVG dự phòng an toàn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="VectorSpace Trang chủ">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span>Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="courses.html">Bài giảng</a>
+        <a href="vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modals -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lab-auth-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="lab-auth-title" class="modal-title">Đăng nhập VectorSpace</h2>
+          <p class="modal-subtitle">Lưu cấu hình mô phỏng và học trọn bộ 13 chương.</p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="../student/lesson-view.html">Vào không gian Sinh viên</a>
+        <a class="btn btn-secondary" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="register-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lab-reg-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="lab-reg-title" class="modal-title">Đăng ký tài khoản Sinh viên</h2>
+          <p class="modal-subtitle">Hoàn thiện hồ sơ để mở khóa bài giảng và luyện tập.</p>
+        </div>
+        <a class="ai-ctrl-btn" href="#" aria-label="Đóng hộp thoại">✕</a>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="../student/lesson-view.html">Đăng ký &amp; Bắt đầu học</a>
+        <a class="btn btn-secondary" href="#">Đóng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Tutor Widget -->
+  <aside class="ai-tutor-widget" aria-label="Trợ lý học tập AI Tutor">
+    <input type="checkbox" id="ai-chat-toggle" class="ai-chat-toggle-input" aria-hidden="true" />
+    <section class="ai-panel" aria-label="Cửa sổ trò chuyện VectorSpace AI Tutor">
+      <div class="ai-panel-header">
+        <div class="ai-panel-identity">
+          <span class="ai-avatar-badge">
+            <img src="../../assets/icons/ai-avatar.svg" alt="" width="22" height="22" />
+          </span>
+          <div class="ai-panel-titles">
+            <h2 class="ai-panel-name">VectorSpace AI Tutor</h2>
+            <p class="ai-panel-status">● AI thật (Gemini) · 78 đoạn RAG</p>
+          </div>
+        </div>
+        <div class="ai-panel-controls">
+          <button class="ai-ctrl-btn" type="button" aria-label="Mở rộng cửa sổ chat">⤢</button>
+          <button class="ai-ctrl-btn" type="button" aria-label="Làm mới hội thoại">↺</button>
+          <label class="ai-ctrl-btn" for="ai-chat-toggle" aria-label="Đóng AI Tutor">✕</label>
+        </div>
+      </div>
+      <div class="ai-context-bar">
+        <span class="ai-context-label">Ngữ cảnh:</span>
+        <span class="ai-context-value">Phòng Lab 3D · Vectơ đơn &amp; đường chiếu Oxyz</span>
+      </div>
+      <div class="ai-mode-bar" role="tablist">
+        <button class="ai-mode-btn is-active" type="button" role="tab" aria-selected="true">Gợi mở tư duy</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Hỏi đáp</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Dễ hiểu</button>
+        <button class="ai-mode-btn" type="button" role="tab" aria-selected="false">Luyện tập</button>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg-bot-wrap">
+          <div class="ai-msg-meta">
+            <span class="badge badge-soft">Gợi mở tư duy</span>
+            <span class="ai-model-tag">gemini-2.5-flash</span>
+          </div>
+          <div class="ai-msg-bot">
+            <p>Khi tăng tọa độ z của u = (3, 2, z), hình chiếu trên mặt phẳng Oxy có thay đổi không? Hãy quan sát đường chiếu nét đứt!</p>
+          </div>
+        </div>
+      </div>
+      <div class="ai-quick-prompts">
+        <button class="ai-prompt-chip" type="button">Ý nghĩa chuẩn ||u||</button>
+        <button class="ai-prompt-chip" type="button">Giải thích Span{u,v}</button>
+      </div>
+      <form class="ai-composer" action="#ai-chat-toggle">
+        <label class="sr-only" for="ai-input-lab">Đặt câu hỏi cho AI Tutor</label>
+        <input id="ai-input-lab" class="ai-composer-input" type="text" placeholder="Hỏi về mô hình 3D đang xem..." />
+        <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <div class="ai-fab-row">
+      <span class="ai-fab-tooltip">AI Tutor · Kéo để di chuyển</span>
+      <label class="ai-fab" for="ai-chat-toggle" aria-label="Mở VectorSpace AI Tutor">
+        <img src="../../assets/icons/ai-avatar.svg" alt="" width="30" height="30" />
+      </label>
+    </div>
+  </aside>
+</body>
+</html>
