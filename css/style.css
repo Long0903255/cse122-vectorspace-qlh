@@ -97,6 +97,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -121,7 +122,8 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.25;
 }
 
-p {
+p,
+blockquote {
   margin: 0;
 }
 
@@ -557,6 +559,7 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: var(--radius-sm);
   font-size: 12px;
@@ -1456,6 +1459,7 @@ ol {
 }
 
 .prompt-quote-box {
+  margin: 0;
   width: 100%;
   background: var(--bg-surface);
   border: 2px solid var(--brand-accent);

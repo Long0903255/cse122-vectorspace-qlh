@@ -334,4 +334,9 @@
     font-size: 14.5px;
     padding: 10px 12px;
   }
+
+  .badge {
+    white-space: normal;
+    word-break: break-word;
+  }
 }
