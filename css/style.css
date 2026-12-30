@@ -1,1 +1,192 @@
+/* ==========================================================================
+   VectorSpace Design System — Shared Stylesheet (SV1)
+   Synced 1:1 with Figma Tokens (Mc470Vw1NyqeGNN9j4LEzi / 00 · Design System)
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (Light Mode + Semantic Aliases)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Backgrounds & Surfaces */
+  --bg-base: #eff4fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f6fc;
+  --bg-soft: #e8f0fd;
+  --bg-blue-tint: #edf5ff;
+  --bg-plot: #101c34;
+
+  /* Brand & Gradients */
+  --brand-accent: #204ac6;
+  --brand-button: #254cc7;
+  --brand-button-end: #1a38a6;
+  --brand-gradient: linear-gradient(150deg, #254cc7 0%, #1a38a6 73%);
+  --brand-gradient-diag: linear-gradient(122deg, #254cc7 0%, #1a38a6 73%);
+
+  /* Text Hierarchy */
+  --text-heading: #121f3c;
+  --text-body: #213149;
+  --text-muted: #4b5d76;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border-line: #d5e0ef;
+  --border-hover-edge: #91b2e4;
+
+  /* Semantic Status Colors */
+  --status-mint: #0d7669;
+  --status-mint-bg: #e0f7f1;
+  --status-orange: #93451a;
+  --status-orange-bg: #fff0e3;
+  --status-red: #a92f45;
+  --status-red-bg: #fff0f2;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-lg: 1rem;         /* 16px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-hero: 2.875rem;   /* 46px */
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-9: 36px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-pill: 999px;
+
+  /* Elevation / Shadows */
+  --shadow-card: 0 4px 14px 0 rgba(37, 60, 104, 0.08);
+  --shadow-card-hover: 0 8px 22px 0 rgba(37, 60, 104, 0.13);
+  --shadow-fab: 0 10px 24px 0 rgba(26, 56, 166, 0.35);
+  --shadow-modal: 0 18px 42px 0 rgba(16, 28, 52, 0.24);
+
+  /* Layout Dimensions */
+  --container-max: 1184px;
+  --header-height: 76px;
+  --transition-fast: 160ms ease;
+  --transition-med: 240ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE RESET & TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-body);
+  background-color: var(--bg-base);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--brand-button);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
