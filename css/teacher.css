@@ -300,6 +300,11 @@
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
+.teacher-table .badge {
+  white-space: nowrap;
+  word-break: normal;
+}
+
 .teacher-table-cell-mono {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
