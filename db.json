@@ -1,1 +1,244 @@
-
+{
+  "meta": {
+    "project": "VectorSpace",
+    "course": "CSE122",
+    "schemaVersion": "1.0.0-moc2",
+    "updatedAt": "2026-12-31T20:00:00+07:00",
+    "note": "Dữ liệu mẫu cục bộ phục vụ Mốc 2 và làm nền tảng cho Mock API Mốc 3. Không chứa mật khẩu hoặc bí mật thật."
+  },
+  "roles": [
+    {
+      "id": "guest",
+      "name": "Khách",
+      "description": "Xem trang chủ, lộ trình 13 chương, bài giảng mẫu và phòng Lab 3D."
+    },
+    {
+      "id": "student",
+      "name": "Sinh viên",
+      "description": "Học bài giảng, làm trắc nghiệm/BTVN, nộp ảnh tự luận, xem tiến độ và ôn flashcard."
+    },
+    {
+      "id": "teacher",
+      "name": "Giảng viên",
+      "description": "Soạn 13 chương bài giảng, giao bài tập/đề PDF, chấm bài tự luận bằng ảnh và xem thống kê lớp."
+    },
+    {
+      "id": "admin",
+      "name": "Quản trị viên",
+      "description": "Quản lý tài khoản, lớp học, phân quyền, cấu trúc khóa học và cấu hình hệ thống."
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-teacher-001",
+      "roleId": "teacher",
+      "code": "GV2026001",
+      "fullName": "TS. Trần Quang Huy",
+      "email": "huy.tran@vectorspace.edu.vn",
+      "classIds": ["cls-k66-ai1", "cls-k66-cntt2", "cls-k66-khdl1"],
+      "status": "active",
+      "demoAccount": true
+    },
+    {
+      "id": "usr-student-001",
+      "roleId": "student",
+      "code": "SV2026001",
+      "fullName": "Nguyễn Minh Anh",
+      "email": "anh.nm@vectorspace.edu.vn",
+      "classIds": ["cls-k66-ai1"],
+      "completedLessonIds": ["ch-01", "ch-02"],
+      "quizAverage": 8.5,
+      "assignmentScores": [8.5, 9.0],
+      "status": "active",
+      "demoAccount": true
+    },
+    {
+      "id": "usr-student-002",
+      "roleId": "student",
+      "code": "SV2026002",
+      "fullName": "Lê Hoàng Nam",
+      "email": "nam.lh@vectorspace.edu.vn",
+      "classIds": ["cls-k66-ai1"],
+      "completedLessonIds": ["ch-01"],
+      "quizAverage": 7.0,
+      "assignmentScores": [],
+      "status": "active",
+      "demoAccount": true
+    },
+    {
+      "id": "usr-student-003",
+      "roleId": "student",
+      "code": "SV2026003",
+      "fullName": "Phạm Thu Hà",
+      "email": "ha.pt@vectorspace.edu.vn",
+      "classIds": ["cls-k66-cntt2"],
+      "completedLessonIds": ["ch-01", "ch-02", "ch-03"],
+      "quizAverage": 9.2,
+      "assignmentScores": [9.0, 8.5],
+      "status": "active",
+      "demoAccount": true
+    },
+    {
+      "id": "usr-admin-001",
+      "roleId": "admin",
+      "code": "AD2026001",
+      "fullName": "Quản trị hệ thống",
+      "email": "admin@vectorspace.edu.vn",
+      "classIds": [],
+      "status": "active",
+      "demoAccount": true
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-k66-ai1",
+      "code": "K66-AI1",
+      "courseId": "crs-dstt-2026",
+      "teacherId": "usr-teacher-001",
+      "studentCount": 38,
+      "avgReadingRate": 64,
+      "avgScore": 8.42
+    },
+    {
+      "id": "cls-k66-cntt2",
+      "code": "K66-CNTT2",
+      "courseId": "crs-dstt-2026",
+      "teacherId": "usr-teacher-001",
+      "studentCount": 42,
+      "avgReadingRate": 51,
+      "avgScore": 7.85
+    },
+    {
+      "id": "cls-k66-khdl1",
+      "code": "K66-KHDL1",
+      "courseId": "crs-dstt-2026",
+      "teacherId": "usr-teacher-001",
+      "studentCount": 35,
+      "avgReadingRate": 72,
+      "avgScore": 8.65
+    }
+  ],
+  "courses": [
+    {
+      "id": "crs-dstt-2026",
+      "code": "DSTT-13",
+      "title": "Đại số tuyến tính",
+      "totalChapters": 13,
+      "teacherId": "usr-teacher-001",
+      "status": "published"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ch-01",
+      "courseId": "crs-dstt-2026",
+      "order": 1,
+      "title": "Véc tơ và Ma trận",
+      "status": "enabled",
+      "simulationMode": "both",
+      "simulationModel": "Cộng vectơ hình bình hành",
+      "latexFormula": "$$\\mathbf{u}\\cdot\\mathbf{v} = \\sum_{i=1}^n u_i v_i = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta$$",
+      "example": "Cho u = (1, 2, −1), v = (2, 0, 2) ⇒ u·v = 0 nên hai vectơ vuông góc trong ℝ³."
+    },
+    { "id": "ch-02", "courseId": "crs-dstt-2026", "order": 2, "title": "Hệ PT tuyến tính & Gauss", "status": "enabled", "simulationMode": "2d" },
+    { "id": "ch-03", "courseId": "crs-dstt-2026", "order": 3, "title": "Định thức & Nghịch đảo", "status": "enabled", "simulationMode": "2d" },
+    { "id": "ch-04", "courseId": "crs-dstt-2026", "order": 4, "title": "Không gian véc tơ", "status": "enabled", "simulationMode": "3d" },
+    { "id": "ch-05", "courseId": "crs-dstt-2026", "order": 5, "title": "Độc lập TT & Cơ sở", "status": "enabled", "simulationMode": "both" },
+    { "id": "ch-06", "courseId": "crs-dstt-2026", "order": 6, "title": "Không gian con & Hạng", "status": "enabled", "simulationMode": "both" },
+    { "id": "ch-07", "courseId": "crs-dstt-2026", "order": 7, "title": "Ánh xạ tuyến tính", "status": "enabled", "simulationMode": "both" },
+    { "id": "ch-08", "courseId": "crs-dstt-2026", "order": 8, "title": "Ma trận biểu diễn", "status": "enabled", "simulationMode": "2d" },
+    { "id": "ch-09", "courseId": "crs-dstt-2026", "order": 9, "title": "Giá trị riêng & Véctơ riêng", "status": "draft", "simulationMode": "both" },
+    { "id": "ch-10", "courseId": "crs-dstt-2026", "order": 10, "title": "Chéo hóa ma trận", "status": "draft", "simulationMode": "2d" },
+    { "id": "ch-11", "courseId": "crs-dstt-2026", "order": 11, "title": "Không gian Euclid", "status": "enabled", "simulationMode": "3d" },
+    { "id": "ch-12", "courseId": "crs-dstt-2026", "order": 12, "title": "Trực giao hóa Gram–Schmidt", "status": "draft", "simulationMode": "3d" },
+    { "id": "ch-13", "courseId": "crs-dstt-2026", "order": 13, "title": "Dạng toàn phương", "status": "draft", "simulationMode": "3d" }
+  ],
+  "assignments": [
+    {
+      "id": "asg-001",
+      "courseId": "crs-dstt-2026",
+      "lessonId": "ch-01",
+      "title": "BTVN Chương 1: Vectơ và Ma trận",
+      "type": "btvn",
+      "targetClassIds": ["cls-k66-ai1"],
+      "pdfFile": "BTVN_C1_Vecto.pdf",
+      "dueDate": "2027-01-20",
+      "maxScore": 10,
+      "status": "open",
+      "createdBy": "usr-teacher-001"
+    },
+    {
+      "id": "asg-002",
+      "courseId": "crs-dstt-2026",
+      "lessonId": "ch-02",
+      "title": "BTVN Chương 2: Khử Gauss",
+      "type": "btvn",
+      "targetClassIds": ["cls-k66-ai1", "cls-k66-cntt2", "cls-k66-khdl1"],
+      "pdfFile": "BTVN_C2_Gauss.pdf",
+      "dueDate": "2027-01-28",
+      "maxScore": 10,
+      "status": "open",
+      "createdBy": "usr-teacher-001"
+    },
+    {
+      "id": "asg-003",
+      "courseId": "crs-dstt-2026",
+      "lessonId": "ch-05",
+      "title": "Kiểm tra giữa kỳ Chương 1–5",
+      "type": "exam",
+      "targetClassIds": ["cls-k66-ai1"],
+      "pdfFile": "De_GK_DSTT.pdf",
+      "dueDate": "2027-02-05",
+      "maxScore": 10,
+      "status": "open",
+      "createdBy": "usr-teacher-001"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-001",
+      "assignmentId": "asg-002",
+      "studentId": "usr-student-001",
+      "classId": "cls-k66-ai1",
+      "imageFiles": ["bai_lam_c2.jpg", "bai_lam_c2_trang2.jpg"],
+      "imageCount": 2,
+      "summary": "Biến đổi sơ cấp hàng [A|b] → Dạng bậc thang → Nghiệm x = (2, −1, 3)",
+      "score": 9.0,
+      "feedback": "Các bước khử Gauss chính xác, trình bày sạch sẽ. Lưu ý ghi rõ phép biến đổi hàng H₂ → H₂ − 2H₁.",
+      "status": "pending"
+    },
+    {
+      "id": "sub-002",
+      "assignmentId": "asg-001",
+      "studentId": "usr-student-002",
+      "classId": "cls-k66-ai1",
+      "imageFiles": ["btvn_c1_nam_1.jpg", "btvn_c1_nam_2.jpg", "btvn_c1_nam_3.jpg"],
+      "imageCount": 3,
+      "summary": "Tính tổng, hiệu vectơ và tích vô hướng trong ℝ³.",
+      "score": null,
+      "feedback": "",
+      "status": "pending"
+    },
+    {
+      "id": "sub-003",
+      "assignmentId": "asg-003",
+      "studentId": "usr-student-003",
+      "classId": "cls-k66-cntt2",
+      "imageFiles": ["gk_ha_1.jpg", "gk_ha_2.jpg", "gk_ha_3.jpg", "gk_ha_4.jpg"],
+      "imageCount": 4,
+      "summary": "Bài kiểm tra giữa kỳ Chương 1–5 (4 trang viết tay).",
+      "score": null,
+      "feedback": "",
+      "status": "pending"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-001",
+      "userId": "usr-teacher-001",
+      "title": "Có 3 bài tập tự luận đang chờ chấm",
+      "createdAt": "2026-12-31T19:00:00+07:00",
+      "read": false
+    }
+  ]
+}
