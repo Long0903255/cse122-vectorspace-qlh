@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soạn &amp; Quản lý bài giảng — VectorSpace</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <link rel="stylesheet" href="../../css/teacher.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="site-header">
+    <input type="checkbox" id="teacher-nav-toggle" class="nav-toggle-input" aria-label="Mở menu điều hướng" />
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="VectorSpace Giảng viên">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="22" height="22" />
+        </span>
+        <span class="brand-wordmark">Vector<span class="teacher-brand-accent">Space</span></span>
+      </a>
+
+      <nav class="teacher-top-links" aria-label="Điều hướng Giảng viên">
+        <a href="index.html" class="nav-pill">Tổng quan</a>
+        <a href="lesson-editor.html" class="nav-pill is-active" aria-current="page">Bài giảng</a>
+        <a href="assignment-manager.html" class="nav-pill">Quản lý bài tập</a>
+        <a href="grading.html" class="nav-pill">Chấm bài</a>
+        <a href="class-stats.html" class="nav-pill">Thống kê</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="icon-circle-btn" aria-label="Chuyển đổi giao diện sáng hoặc tối" data-theme-toggle>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-circle-btn icon-circle-btn--amber" aria-label="Thông báo giảng viên" data-notifications-toggle>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+        <span class="teacher-user-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          TS. Trần Quang Huy
+        </span>
+        <label for="teacher-nav-toggle" class="nav-toggle-btn" aria-label="Mở hoặc đóng menu di động">&#9776;</label>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" aria-label="Menu di động Giảng viên">
+      <div class="mobile-drawer-links">
+        <a href="index.html" class="nav-pill">Tổng quan</a>
+        <a href="lesson-editor.html" class="nav-pill is-active" aria-current="page">Bài giảng</a>
+        <a href="assignment-manager.html" class="nav-pill">Quản lý bài tập</a>
+        <a href="grading.html" class="nav-pill">Chấm bài</a>
+        <a href="class-stats.html" class="nav-pill">Thống kê</a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <span class="badge badge-soft">TS. Trần Quang Huy · Giảng viên</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main teacher-main">
+    <section class="page-heading">
+      <div class="page-heading-copy">
+        <span class="eyebrow">SOẠN BÀI GIẢNG</span>
+        <h1 class="page-title">Quản lý &amp; Chỉnh sửa trực tiếp 13 chương học</h1>
+        <p class="page-subtitle">Chỉnh sửa trực tiếp từng khối lý thuyết, công thức LaTeX, ví dụ minh họa và chọn mô hình 2D/3D đính kèm.</p>
+      </div>
+      <div class="teacher-heading-actions">
+        <a href="#modal-new-material" class="btn btn-primary">+ Tạo học liệu bổ sung</a>
+      </div>
+    </section>
+
+    <section class="teacher-editor-grid" aria-label="Danh sách chương và trình soạn thảo">
+      <aside class="card" aria-label="Danh sách 13 chương giáo trình">
+        <div class="teacher-card-header">
+          <h2 class="teacher-card-title">Danh sách 13 chương giáo trình</h2>
+        </div>
+
+        <ul class="teacher-chapter-list" data-chapter-list>
+          <li>
+            <a href="#chapter-01" class="teacher-chapter-item is-active" aria-current="true">
+              <span class="teacher-chapter-name">01 · Véc tơ và Ma trận</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-02" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">02 · Hệ PT tuyến tính &amp; Gauss</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-03" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">03 · Định thức &amp; Nghịch đảo</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-04" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">04 · Không gian véc tơ</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-05" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">05 · Độc lập TT &amp; Cơ sở</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-06" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">06 · Không gian con &amp; Hạng</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-07" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">07 · Ánh xạ tuyến tính</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-08" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">08 · Ma trận biểu diễn</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-09" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">09 · Giá trị riêng &amp; Véctơ riêng</span>
+              <span class="badge badge-pending">Bản nháp</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-10" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">10 · Chéo hóa ma trận</span>
+              <span class="badge badge-pending">Bản nháp</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-11" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">11 · Không gian Euclid</span>
+              <span class="badge badge-mint">Đang bật</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-12" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">12 · Trực giao hóa Gram–Schmidt</span>
+              <span class="badge badge-pending">Bản nháp</span>
+            </a>
+          </li>
+          <li>
+            <a href="#chapter-13" class="teacher-chapter-item">
+              <span class="teacher-chapter-name">13 · Dạng toàn phương</span>
+              <span class="badge badge-pending">Bản nháp</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <article class="card" id="chapter-01" data-editor-panel>
+        <div class="teacher-card-header">
+          <h2 class="teacher-card-title">Đang chỉnh sửa: Chương 01 · Véc tơ và Ma trận</h2>
+          <span class="badge badge-completed">Đã xuất bản</span>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-soft">Chế độ mô phỏng: 2D &amp; 3D (Cả hai)</span>
+          <span class="badge badge-neutral">Mô hình 2D: Cộng vectơ hình bình hành</span>
+        </div>
+
+        <form class="form-group" action="#" method="post" data-lesson-editor-form>
+          <div class="teacher-editor-fields">
+            <div class="form-group">
+              <label for="lesson-title" class="form-label">Tên bài học</label>
+              <input id="lesson-title" name="lessonTitle" type="text" class="form-input" value="Véc tơ và Ma trận" required />
+            </div>
+            <div class="form-group">
+              <label for="lesson-chapter" class="form-label">Chương và mục</label>
+              <select id="lesson-chapter" name="lessonChapter" class="form-select">
+                <option value="ch-01" selected>Chương 01 · Mục 1.1 – 1.4</option>
+                <option value="ch-02">Chương 02 · Mục 2.1 – 2.3</option>
+                <option value="ch-03">Chương 03 · Mục 3.1 – 3.4</option>
+                <option value="ch-04">Chương 04 · Mục 4.1 – 4.3</option>
+                <option value="ch-05">Chương 05 · Mục 5.1 – 5.3</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sim-mode" class="form-label">Chế độ mô phỏng</label>
+              <select id="sim-mode" name="simMode" class="form-select">
+                <option value="both" selected>2D &amp; 3D (Cả hai)</option>
+                <option value="2d">Chỉ mô phỏng 2D</option>
+                <option value="3d">Chỉ mô phỏng 3D</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sim-model" class="form-label">Mô hình minh họa đính kèm</label>
+              <select id="sim-model" name="simModel" class="form-select">
+                <option value="parallelogram" selected>Cộng vectơ hình bình hành (2D)</option>
+                <option value="dot-product">Tích vô hướng và góc trong ℝ³ (3D)</option>
+                <option value="linear-map">Biến đổi ma trận 2×2</option>
+              </select>
+            </div>
+            <div class="form-group teacher-editor-field-full">
+              <label for="lesson-summary" class="form-label">Nội dung lý thuyết trọng tâm</label>
+              <textarea id="lesson-summary" name="lessonSummary" class="form-textarea">Giới thiệu vectơ trong ℝⁿ, phép cộng, nhân với vô hướng, tích vô hướng và các phép toán ma trận cơ bản.</textarea>
+            </div>
+          </div>
+
+          <div class="teacher-content-block">
+            <div class="teacher-block-header">
+              <label for="formula-block-1" class="teacher-block-label">Khối Công thức (LaTeX)</label>
+              <span class="badge badge-soft">Khối 1 · Bắt buộc</span>
+            </div>
+            <textarea id="formula-block-1" name="formulaBlock1" class="form-textarea teacher-formula-input">$$\mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta$$</textarea>
+            <div class="teacher-formula-preview" aria-label="Xem trước công thức LaTeX">$$\mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta$$</div>
+          </div>
+
+          <div class="teacher-content-block">
+            <div class="teacher-block-header">
+              <label for="example-block-1" class="teacher-block-label">Khối Ví dụ minh họa</label>
+              <span class="badge badge-neutral">Kèm hình chiếu ℝ³</span>
+            </div>
+            <textarea id="example-block-1" name="exampleBlock1" class="form-textarea">Cho u = (1, 2, −1), v = (2, 0, 2) ⇒ u·v = 0 nên hai vectơ vuông góc trong ℝ³.</textarea>
+            <div class="teacher-visual-preview">
+              <span class="teacher-icon-wrap teacher-icon-wrap--lg" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"></path>
+                  <path d="M3 21V3"></path>
+                  <path d="M3 21L17 7"></path>
+                  <path d="M12 7h5v5"></path>
+                </svg>
+              </span>
+              <div class="teacher-visual-preview-copy">
+                <span class="teacher-visual-preview-title">Khu vực minh họa trực quan: Cộng vectơ hình bình hành</span>
+                <span class="teacher-visual-preview-desc">Canvas tương tác 2D/3D sẽ được nạp bởi module mô phỏng ở Mốc 3.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="teacher-card-actions">
+            <button type="submit" class="btn btn-primary">Lưu thay đổi chương</button>
+            <button type="button" class="btn btn-secondary" data-action="save-draft">Lưu nháp</button>
+            <button type="button" class="btn btn-secondary" data-action="add-formula-block">+ Thêm khối công thức</button>
+            <a href="#modal-lesson-preview" class="btn btn-secondary">Xem trước</a>
+          </div>
+
+          <div class="teacher-status-bar">
+            <span class="teacher-save-hint">Trạng thái hiện tại: Đã xuất bản · Lần cập nhật gần nhất lưu trong phiên cục bộ.</span>
+            <span class="badge badge-mint">Không có lỗi cú pháp</span>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <details class="ui-states-panel">
+      <summary class="ui-states-summary">Trạng thái lưu và xuất bản (sẵn sàng gắn logic Mốc 3)</summary>
+      <div class="ui-states-grid">
+        <div class="ui-state-box" data-state="success">
+          <div class="ui-state-text">
+            <strong class="ui-state-title">Lưu thành công</strong>
+            <span class="ui-state-desc">Thay đổi chương 01 đã được lưu nháp và xuất bản.</span>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="error">
+          <div class="ui-state-text">
+            <strong class="ui-state-title">Không thể lưu bài giảng</strong>
+            <span class="ui-state-desc">Tên bài học không được để trống hoặc khối LaTeX bị lỗi.</span>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="pending">
+          <div class="ui-state-text">
+            <strong class="ui-state-title">Đang lưu nháp</strong>
+            <span class="ui-state-desc">Bản nháp chưa hiển thị cho sinh viên cho tới khi xuất bản.</span>
+          </div>
+        </div>
+        <div class="ui-state-box" data-state="loading">
+          <div class="ui-state-body">
+            <span class="spinner" aria-hidden="true"></span>
+            <div class="ui-state-text">
+              <strong class="ui-state-title">Đang tải nội dung chương</strong>
+              <span class="ui-state-desc">Vui lòng chờ khi nạp các khối công thức và mô hình 3D.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <div id="modal-new-material" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-new-material-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-new-material-title" class="modal-title">Tạo học liệu bổ sung</h2>
+          <p class="modal-subtitle">Gắn thêm tài liệu tham khảo, slide hoặc bài đọc mở rộng cho chương.</p>
+        </div>
+        <a href="#" class="icon-circle-btn" aria-label="Đóng hộp thoại">&times;</a>
+      </div>
+      <form class="form-group" action="#" method="post">
+        <div class="form-group">
+          <label for="mat-title" class="form-label">Tiêu đề học liệu</label>
+          <input id="mat-title" type="text" class="form-input" placeholder="Ví dụ: Tóm tắt tính chất tích vô hướng" required />
+        </div>
+        <div class="form-group">
+          <label for="mat-chapter" class="form-label">Thuộc chương</label>
+          <select id="mat-chapter" class="form-select">
+            <option>01 · Véc tơ và Ma trận</option>
+            <option>02 · Hệ PT tuyến tính &amp; Gauss</option>
+            <option>03 · Định thức &amp; Nghịch đảo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mat-type" class="form-label">Loại học liệu</label>
+          <select id="mat-type" class="form-select">
+            <option>Tài liệu PDF</option>
+            <option>Slide bài giảng</option>
+            <option>Ví dụ mô phỏng 2D/3D</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Tạo học liệu</button>
+          <a href="#" class="btn btn-secondary">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-lesson-preview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-preview-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">XEM TRƯỚC SINH VIÊN</span>
+          <h2 id="modal-preview-title" class="modal-title">Chương 01 · Véc tơ và Ma trận</h2>
+        </div>
+        <a href="#" class="icon-circle-btn" aria-label="Đóng xem trước">&times;</a>
+      </div>
+      <div class="teacher-modal-preview-box">
+        <span class="teacher-block-label">Khối Công thức (LaTeX)</span>
+        <p class="teacher-formula-preview">$$\mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta$$</p>
+      </div>
+      <div class="teacher-modal-preview-box">
+        <span class="teacher-block-label">Khối Ví dụ minh họa</span>
+        <p>Cho u = (1, 2, −1), v = (2, 0, 2) ⇒ u·v = 0 nên hai vectơ vuông góc trong ℝ³.</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-soft">Chế độ mô phỏng: 2D &amp; 3D (Cả hai)</span>
+        <span class="badge badge-mint">Đang bật cho sinh viên</span>
+      </div>
+      <div class="modal-actions">
+        <a href="#" class="btn btn-primary">Đóng xem trước</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner teacher-footer-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">
+          <img src="../../assets/icons/brand-mark.svg" alt="" width="20" height="20" />
+        </span>
+        <span class="brand-wordmark">Vector<span class="teacher-brand-accent">Space</span></span>
+      </a>
+      <p class="footer-tagline">Đại số tuyến tính · Nền tảng học tập tương tác 2D &amp; 3D</p>
+      <div class="footer-links">
+        <a href="../guest/courses.html">Bài giảng</a>
+        <a href="../guest/vector-visual.html">Thực hành 3D</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="teacher-ai-fab" aria-label="Mở trợ lý AI Tutor" data-ai-chat-trigger>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="8" width="18" height="12" rx="4"></rect>
+      <path d="M12 2v6"></path>
+      <circle cx="9" cy="14" r="1"></circle>
+      <circle cx="15" cy="14" r="1"></circle>
+      <path d="M2 13h1M21 13h1"></path>
+    </svg>
+  </button>
+</body>
+</html>
